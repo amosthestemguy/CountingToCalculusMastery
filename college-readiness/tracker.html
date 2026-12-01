@@ -1,0 +1,543 @@
+<title>Top-University Readiness Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: one column on phones, a sticky readiness summary beside six area panels on wide screens. Brand: LIFE navy + gold. */
+:root {
+  --bg: #f3f5fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f8;
+  --fg: #16213d;
+  --muted: #5b6684;
+  --line: #d9deeb;
+  --navy: #1b3a8a;
+  --navy-ink: #ffffff;
+  --gold: #d9a10b;
+  --orange: #e8731a;
+  --good: #1f8a5b;
+  --warn: #b7791f;
+  --bad: #c2410c;
+  --l0: #d9deeb; --l1: #b9c6e8; --l2: #7f97d6; --l3: #3d5fb8; --l4: #d9a10b;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1426; --surface: #151f38; --surface-2: #1c2847; --fg: #e8ecf7; --muted: #a2acc8; --line: #2a3760;
+    --navy: #4f74d6; --navy-ink: #ffffff; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --warn: #e6b14a; --bad: #f08a5d;
+    --l0: #2a3760; --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1426; --surface: #151f38; --surface-2: #1c2847; --fg: #e8ecf7; --muted: #a2acc8; --line: #2a3760;
+  --navy: #4f74d6; --navy-ink: #ffffff; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --warn: #e6b14a; --bad: #f08a5d;
+  --l0: #2a3760; --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 48px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; padding-bottom: 16px; border-bottom: 3px solid var(--gold); }
+.brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.brand h1 { font-size: clamp(24px, 4vw, 34px); color: var(--navy); }
+:root[data-theme="dark"] .brand h1 { color: var(--fg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand h1 { color: var(--fg); } }
+.brand p { margin: 0; color: var(--muted); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+.btn:hover { border-color: var(--navy); }
+.btn.primary { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.btn.ghost { background: transparent; }
+
+.banner { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+
+.profile { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.field input, .field select { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 10px; width: 100%; }
+
+.grid { margin-top: 18px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+.side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.panel h2 { font-size: 18px; margin-bottom: 10px; }
+
+.score { display: flex; gap: 16px; align-items: center; }
+.ring { flex: none; }
+.ring text { font-family: var(--display); font-weight: 700; fill: var(--fg); }
+.score-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pill { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; width: fit-content; }
+.pill.ahead { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
+.pill.on { background: color-mix(in srgb, var(--navy) 18%, transparent); color: var(--navy); }
+.pill.behind { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
+.small { font-size: 13px; color: var(--muted); }
+
+.bars { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.bar-row { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 4px 10px; align-items: center; font-size: 13px; }
+.bar-row a { color: var(--fg); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
+.bar-row a:hover { color: var(--navy); }
+.bar-row .pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+.track { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.track i { position: absolute; inset: 0 auto 0 0; background: var(--navy); border-radius: 4px; transition: width .3s; }
+.track.spike i { background: var(--gold); }
+.band { position: absolute; top: 0; bottom: 0; border-left: 2px solid var(--orange); border-right: 2px solid var(--orange); background: color-mix(in srgb, var(--orange) 12%, transparent); }
+
+.steps { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.steps li { border-left: 4px solid var(--orange); background: var(--surface-2); padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: 14px; }
+.steps b { display: block; }
+
+.areas { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.area { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; }
+.area-head { background: var(--navy); color: var(--navy-ink); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.area-head h2 { font-size: 19px; }
+.area-head .meta { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 700; }
+.spike-tag { background: var(--gold); color: #1b1300; padding: 2px 8px; border-radius: 999px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.blurb { margin: 0; padding: 10px 16px 0; color: var(--muted); font-style: italic; font-size: 14px; }
+.items { list-style: none; margin: 0; padding: 6px 0; }
+.item { padding: 10px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
+.item:first-child { border-top: 0; }
+.item-name { font-weight: 700; min-width: 0; }
+.item-name small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.levels { display: flex; gap: 3px; }
+.levels button { width: 34px; height: 30px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 6px; font-weight: 900; font-size: 13px; color: var(--muted); }
+.levels button[aria-pressed="true"] { color: #fff; border-color: transparent; }
+.levels button[data-l="0"][aria-pressed="true"] { background: var(--muted); }
+.levels button[data-l="1"][aria-pressed="true"] { background: var(--l1); color: #13224d; }
+.levels button[data-l="2"][aria-pressed="true"] { background: var(--l2); }
+.levels button[data-l="3"][aria-pressed="true"] { background: var(--l3); }
+.levels button[data-l="4"][aria-pressed="true"] { background: var(--l4); color: #1b1300; }
+.levels-label { grid-column: 2; font-size: 12px; color: var(--muted); text-align: right; }
+details.notes { grid-column: 1 / -1; font-size: 14px; }
+details.notes summary { cursor: pointer; color: var(--navy); font-weight: 700; font-size: 13px; width: fit-content; }
+:root[data-theme="dark"] details.notes summary { color: var(--l3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) details.notes summary { color: var(--l3); } }
+.note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+.note-grid textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; resize: vertical; }
+.idea { grid-column: 1 / -1; margin-top: 4px; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.idea b { color: var(--orange); }
+@media (max-width: 520px) {
+  .item { grid-template-columns: minmax(0, 1fr); }
+  .levels-label { grid-column: 1; text-align: left; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+
+.history svg { width: 100%; height: auto; display: block; }
+.history svg text { fill: var(--muted); font-size: 10px; font-family: var(--body); }
+.hist-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.hist-list li { display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.hist-list button { border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; padding: 0; }
+
+.sheet { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.sheet textarea { width: 100%; min-height: 120px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+.confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
+footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px; }
+footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="eyebrow">Learning Institute for Excellence · Grades 5–12</span>
+      <h1>Top-University Readiness Tracker</h1>
+      <p>Rate each focus area, watch readiness grow, and always know the next step.</p>
+    </div>
+    <div class="tools">
+      <select id="studentPick" class="btn" aria-label="Choose student"></select>
+      <button class="btn" id="addStudent">Add child</button>
+      <button class="btn primary" id="saveTerm">Save term review</button>
+      <button class="btn ghost" id="backupBtn">Backup / restore</button>
+    </div>
+  </header>
+
+  <div class="banner" id="exampleBanner" hidden>
+    <span><strong>Example student.</strong> These ratings are sample data to show how the tracker works. Start fresh for your own child.</span>
+    <button class="btn primary" id="startFresh">Start with my child</button>
+  </div>
+
+  <div class="panel" id="backupPanel" hidden style="margin-top:14px">
+    <h2>Backup and restore</h2>
+    <p class="small">Your data stays in this browser only. Copy the backup code and keep it somewhere safe (email it to yourself), or paste a code to restore on another device.</p>
+    <div class="sheet">
+      <textarea id="backupText" aria-label="Backup code"></textarea>
+      <div class="row">
+        <button class="btn" id="copyBackup">Copy backup code</button>
+        <button class="btn" id="restoreBackup">Restore from pasted code</button>
+        <label class="btn" for="restoreFile">Restore from file</label>
+        <input type="file" id="restoreFile" accept=".json,application/json,text/plain" hidden>
+        <span class="small" id="backupMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="profile" aria-label="Student profile">
+    <div class="field"><label for="pName">Student name</label><input id="pName" autocomplete="off"></div>
+    <div class="field"><label for="pGrade">Grade</label><select id="pGrade"></select></div>
+    <div class="field"><label for="pPath">Target path</label>
+      <select id="pPath"><option value="us">United States</option><option value="uk">United Kingdom</option><option value="both">Both US and UK</option></select></div>
+    <div class="field"><label for="pSpike">Our spike (go deep here)</label><select id="pSpike"></select></div>
+    <div class="field"><label for="pDream">Dream universities</label><input id="pDream" placeholder="e.g. MIT, Oxford" autocomplete="off"></div>
+  </section>
+
+  <div class="grid">
+    <aside class="side">
+      <div class="panel">
+        <h2>Overall readiness</h2>
+        <div class="score">
+          <svg class="ring" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true">
+            <circle cx="56" cy="56" r="46" fill="none" stroke="var(--surface-2)" stroke-width="12"></circle>
+            <circle id="ringArc" cx="56" cy="56" r="46" fill="none" stroke="var(--navy)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 56 56)" stroke-dasharray="0 289"></circle>
+            <text id="ringText" x="56" y="63" text-anchor="middle" font-size="24">0%</text>
+          </svg>
+          <div class="score-copy">
+            <span class="pill" id="statusPill">On track</span>
+            <span class="small" id="statusText"></span>
+            <span class="small" id="spikeText"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>By area</h2>
+        <div class="bars" id="bars"></div>
+        <p class="small" style="margin:10px 0 0">Orange band = target range for this grade.</p>
+      </div>
+
+      <div class="panel">
+        <h2>Your next three steps</h2>
+        <ol class="steps" id="steps"></ol>
+      </div>
+
+      <div class="panel history">
+        <h2>Progress over time</h2>
+        <div id="historyChart"></div>
+        <ul class="hist-list" id="histList"></ul>
+      </div>
+    </aside>
+
+    <main class="areas" id="areas"></main>
+  </div>
+
+  <footer>
+    <p>Depth beats breadth: one area at Standout matters more than seven at Developing.</p>
+    <p>learningforexcellence.com</p>
+    <strong>IGNITE LIFELONG LEARNING</strong>
+  </footer>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const LEVELS = ["Not started", "Exploring", "Developing", "Strong", "Standout"];
+const LEVEL_HINT = [
+  "Nothing yet",
+  "Tried it; curious",
+  "Doing it regularly at school or club level",
+  "Consistent results; school or regional recognition",
+  "State, national or international recognition, or a real product others use"
+];
+const AREAS = [
+  { id: "acad", name: "Academic Excellence", blurb: "Top of the class, advanced real work in the core subjects, and competitions that show genuine ability.", items: [
+    ["Top 5% of graduating class", "Track every grade weekly; fix a weak topic within 7 days, not at the exam."],
+    ["Advanced work in Mathematics", "Work one year ahead (e.g. Counting to Calculus); 30 minutes of problem solving daily."],
+    ["Advanced work in Science", "One home experiment a month with a written lab report."],
+    ["Advanced work in English", "Read one classic a month and write a one-page response."],
+    ["Math competitions", "Grades 5–8: MATHCOUNTS or AMC 8. Grades 9–12: AMC 10/12 toward AIME."],
+    ["Science competitions", "School science fair, then the regional fair; join a Science Olympiad team."],
+    ["FIRST Robotics / FIRST LEGO League", "Join or start a team: FLL for ages 9–16, FRC or FTC in high school."]
+  ]},
+  { id: "lead", name: "Leadership", blurb: "Students who lead and serve, with the habits that make leadership last.", items: [
+    ["Peer mentoring", "Tutor a younger student one hour a week and keep a session log."],
+    ["Community involvement", "Pick one local cause and show up monthly for a full year."],
+    ["Leadership: study and read on it", "Read one leader biography per term; discuss it at dinner."],
+    ["Financial leadership", "Run a small budget: allowance, a savings goal, or a club treasury."],
+    ["Time management", "Plan the week every Sunday; review what slipped and why."],
+    ["Study skills", "Self-quiz (retrieval practice) instead of rereading notes."],
+    ["Note-taking skills", "Use Cornell notes in one subject for a month."],
+    ["Volunteering", "Log hours and write one reflection per activity."],
+    ["Collaboration opportunities", "Join a team project with a shared deliverable and a deadline."]
+  ]},
+  { id: "rel", name: "College Relationships", blurb: "People and institutions in your child's field open doors through internships, mentoring and real exposure.", items: [
+    ["Internships", "Ask a local lab, clinic or tech firm for a summer shadowing week (age 15+)."],
+    ["Mentoring by students and graduates of top universities", "Find one alumnus through school, community or LinkedIn; meet once a term."],
+    ["Volunteering in college activities", "Help at a university open day, science festival or outreach event."],
+    ["Campus visits and university events", "Attend one public lecture or campus visit a year; write down what you learned."]
+  ]},
+  { id: "life", name: "Life Outside the Classroom", blurb: "Sports, music, languages and mind-sports show discipline, creativity and range.", items: [
+    ["Sports / athletics", "Commit to one sport for a full season and track a personal best."],
+    ["Music", "20 minutes of daily practice; a graded exam or recital each year."],
+    ["Information technology", "Build one small app or website; learn Python through a real project."],
+    ["Multilingual ability", "15 minutes a day in a second language; sit a proficiency test."],
+    ["Scrabble / Chess", "Join a club and play one rated tournament a term."],
+    ["Spelling championships", "Enter the school spelling bee; study root words and their origins."],
+    ["Theater arts", "Audition for the school play or join a drama workshop."]
+  ]},
+  { id: "comm", name: "Communication", blurb: "Speaking and writing well multiplies everything else.", items: [
+    ["Public speaking", "Present one topic to the family each month; then debate club or Toastmasters Youth."],
+    ["Creative writing", "Write 300 words a week; enter one writing contest a year."],
+    ["Publications", "Start a blog or school-paper column; submit to a student journal."],
+    ["Reading", "20 minutes daily; keep a reading list with a one-line review per book."]
+  ]},
+  { id: "app", name: "Academic Record & Application Strategy", blurb: "The formal record and a well-told story carry the decision. Decide early: US, UK, or both.", items: [
+    ["Standardized testing: SAT / ACT", "PSAT in grade 10; one timed practice section a week from grade 10."],
+    ["Advanced coursework: AP / IB / A-Levels and GPA", "Map the hardest sensible course path from grade 9 with the counselor."],
+    ["UK path: TMUA / ESAT and predicted grades", "Past papers from grade 11; ask teachers early what predicted grades require."],
+    ["Signature project", "Pick one question in the spike area; ship a first version within 3 months."],
+    ["Application essay and personal narrative", "Journal turning points from grade 9; draft essays the summer before grade 12."],
+    ["Letters of recommendation", "Visit office hours and share projects with 2–3 teachers over years."],
+    ["Summer programs: RSI, SUMaC, COSMOS, pre-college", "List deadlines each autumn; most close January–March."],
+    ["Application logistics and financial aid", "Build a deadline calendar in grade 11; use net-price calculators and scholarship lists."]
+  ]}
+];
+const TARGETS = { 5: [15, 25], 6: [15, 25], 7: [25, 40], 8: [25, 40], 9: [40, 60], 10: [40, 60], 11: [60, 80], 12: [75, 100] };
+const GRADE_FOCUS = {
+  5: "reading habit, math fluency, and trying many activities", 6: "reading habit, math fluency, and trying many activities",
+  7: "working ahead in math, first competitions, and choosing 2–3 activities to keep", 8: "working ahead in math, first competitions, and choosing 2–3 activities to keep",
+  9: "rigorous courses, choosing the spike, and starting a signature project", 10: "rigorous courses, the signature project, and the PSAT",
+  11: "SAT/ACT or UK tests, a summer program, a leadership role, and recommenders", 12: "essays, applications, financial aid, and finishing the signature project"
+};
+const KEY = "life-readiness-tracker-v1";
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const k = (a, i) => a + "-" + i;
+
+function blankStudent(name) {
+  return { id: uid(), name: name || "", grade: 7, path: "us", spike: "acad", dream: "", levels: {}, notes: {}, history: [] };
+}
+function exampleStudent() {
+  const s = blankStudent("Example: Ada (sample data)");
+  s.grade = 8; s.spike = "acad"; s.dream = "MIT, Cambridge"; s.example = true;
+  const L = { acad: [2, 3, 2, 2, 3, 1, 2], lead: [2, 1, 1, 0, 2, 2, 1, 1, 2], rel: [0, 1, 0, 1], life: [2, 1, 2, 0, 3, 0, 0], comm: [1, 1, 0, 2], app: [0, 1, 0, 1, 0, 1, 0, 0] };
+  for (const a in L) L[a].forEach((v, i) => s.levels[k(a, i)] = v);
+  s.notes[k("acad", 1)] = { now: "Finishing Algebra 1 a year early.", goal: "Geometry with Euclid by end of grade 8." };
+  s.history = [
+    { date: "2025-09-15", grade: 7, overall: 18, areas: {} },
+    { date: "2026-01-20", grade: 7, overall: 24, areas: {} },
+    { date: "2026-05-18", grade: 7, overall: 29, areas: {} }
+  ];
+  return s;
+}
+
+let state;
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.students) && d.students.length) return d; } } catch (e) {}
+  const s = exampleStudent();
+  return { version: 1, students: [s], active: s.id };
+}
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+state = load();
+const cur = () => state.students.find(s => s.id === state.active) || state.students[0];
+
+function areaScore(s, a) {
+  const sum = a.items.reduce((t, _, i) => t + (s.levels[k(a.id, i)] || 0), 0);
+  return { sum, max: a.items.length * 4, pct: Math.round(100 * sum / (a.items.length * 4)) };
+}
+function overall(s) {
+  let sum = 0, max = 0;
+  AREAS.forEach(a => { const r = areaScore(s, a); sum += r.sum; max += r.max; });
+  return Math.round(100 * sum / max);
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2200);
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function renderProfile() {
+  const s = cur();
+  const pick = document.getElementById("studentPick");
+  pick.innerHTML = state.students.map(x => `<option value="${x.id}"${x.id === s.id ? " selected" : ""}>${esc(x.name || "Unnamed child")}</option>`).join("");
+  document.getElementById("pName").value = s.name;
+  document.getElementById("pGrade").innerHTML = [5, 6, 7, 8, 9, 10, 11, 12].map(g => `<option value="${g}"${g == s.grade ? " selected" : ""}>Grade ${g}</option>`).join("");
+  document.getElementById("pPath").value = s.path;
+  document.getElementById("pSpike").innerHTML = AREAS.map(a => `<option value="${a.id}"${a.id === s.spike ? " selected" : ""}>${a.name}</option>`).join("");
+  document.getElementById("pDream").value = s.dream || "";
+  document.getElementById("exampleBanner").hidden = !s.example;
+}
+
+function renderAreas() {
+  const s = cur();
+  document.getElementById("areas").innerHTML = AREAS.map(a => {
+    const r = areaScore(s, a);
+    const items = a.items.map(([name, idea], i) => {
+      const key = k(a.id, i), lv = s.levels[key] || 0, n = s.notes[key] || {};
+      const hidden = a.id === "app" && ((s.path === "us" && i === 2) || (s.path === "uk" && i === 0));
+      return `<li class="item"${hidden ? " hidden" : ""}>
+        <div class="item-name">${esc(name)}</div>
+        <div class="levels" role="group" aria-label="Level for ${esc(name)}">
+          ${LEVELS.map((L, j) => `<button type="button" data-key="${key}" data-l="${j}" aria-pressed="${lv === j}" title="${j} · ${L}: ${LEVEL_HINT[j]}">${j}</button>`).join("")}
+        </div>
+        <span class="levels-label">${LEVELS[lv]}</span>
+        <details class="notes"${n.now || n.goal ? " open" : ""}>
+          <summary>Notes and ideas</summary>
+          <div class="note-grid">
+            <textarea id="now-${key}" data-key="${key}" data-f="now" placeholder="Where are you now?" aria-label="Where are you now for ${esc(name)}">${esc(n.now || "")}</textarea>
+            <textarea id="goal-${key}" data-key="${key}" data-f="goal" placeholder="Goal for the future" aria-label="Goal for ${esc(name)}">${esc(n.goal || "")}</textarea>
+          </div>
+          <div class="idea"><b>Idea to get started:</b> ${esc(idea)}</div>
+        </details>
+      </li>`;
+    }).join("");
+    return `<section class="area" id="area-${a.id}">
+      <div class="area-head"><h2>${AREAS.indexOf(a) + 1}. ${a.name}</h2>
+        <span class="meta">${a.id === s.spike ? '<span class="spike-tag">Our spike</span>' : ""}<span>${r.sum}/${r.max} pts · ${r.pct}%</span></span></div>
+      <p class="blurb">${a.blurb}</p>
+      <ul class="items">${items}</ul>
+    </section>`;
+  }).join("");
+}
+
+function renderSummary() {
+  const s = cur(), ov = overall(s), [lo, hi] = TARGETS[s.grade];
+  const arc = document.getElementById("ringArc"), C = 2 * Math.PI * 46;
+  arc.setAttribute("stroke-dasharray", `${C * ov / 100} ${C}`);
+  document.getElementById("ringText").textContent = ov + "%";
+  const pill = document.getElementById("statusPill");
+  let cls, label, text;
+  if (ov > hi) { cls = "ahead"; label = "Ahead of plan"; text = `Above the grade ${s.grade} target of ${lo}–${hi}%. Keep going deep in the spike.`; }
+  else if (ov >= lo) { cls = "on"; label = "On track"; text = `Inside the grade ${s.grade} target of ${lo}–${hi}%.`; }
+  else { cls = "behind"; label = "Room to grow"; text = `Grade ${s.grade} target is ${lo}–${hi}%. The steps below close the gap.`; }
+  pill.className = "pill " + cls; pill.textContent = label;
+  document.getElementById("statusText").textContent = text + ` This year, focus on ${GRADE_FOCUS[s.grade]}.`;
+  const spikeArea = AREAS.find(a => a.id === s.spike);
+  const top = Math.max(...spikeArea.items.map((_, i) => s.levels[k(spikeArea.id, i)] || 0));
+  document.getElementById("spikeText").textContent = top >= 4 ? `Spike achieved in ${spikeArea.name}.` : `Spike: ${spikeArea.name}. Best level so far: ${LEVELS[top]}.`;
+
+  document.getElementById("bars").innerHTML = AREAS.map(a => {
+    const r = areaScore(s, a);
+    return `<div class="bar-row"><a href="#area-${a.id}" data-jump="${a.id}">${a.name}</a><span class="pct">${r.pct}%</span>
+      <div class="track${a.id === s.spike ? " spike" : ""}"><span class="band" style="left:${lo}%;width:${hi - lo}%"></span><i style="width:${r.pct}%"></i></div></div>`;
+  }).join("");
+
+  // Next steps: favour the spike area, areas under target, and the application record from grade 10 on.
+  const cands = [];
+  AREAS.forEach(a => {
+    const r = areaScore(s, a);
+    a.items.forEach(([name, idea], i) => {
+      if (a.id === "app" && ((s.path === "us" && i === 2) || (s.path === "uk" && i === 0))) return;
+      if (a.id === "app" && s.grade < 9 && i !== 3) return;
+      const lv = s.levels[k(a.id, i)] || 0; if (lv >= 4) return;
+      let p = 0;
+      if (a.id === s.spike) p += lv >= 2 ? 4 : 3;
+      if (r.pct < lo) p += 2;
+      if (a.id === "app" && s.grade >= 10) p += 2.5;
+      if (a.id === "acad") p += 1;
+      p += (3 - Math.min(lv, 3)) * 0.4;
+      cands.push({ a, name, idea, lv, p });
+    });
+  });
+  cands.sort((x, y) => y.p - x.p);
+  const picked = [], used = new Set();
+  for (const c of cands) { if (picked.length < 3 && !used.has(c.a.id)) { picked.push(c); used.add(c.a.id); } }
+  for (const c of cands) { if (picked.length < 3 && !picked.includes(c)) picked.push(c); }
+  document.getElementById("steps").innerHTML = picked.map(c =>
+    `<li><b>${esc(c.name)}: ${LEVELS[c.lv]} → ${LEVELS[c.lv + 1]}</b>${esc(c.idea)}</li>`).join("");
+}
+
+function renderHistory() {
+  const s = cur(), h = s.history.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const el = document.getElementById("historyChart");
+  if (!h.length) { el.innerHTML = '<p class="small">No term reviews yet. Press “Save term review” each September, January and May to record progress.</p>'; document.getElementById("histList").innerHTML = ""; return; }
+  const W = 300, H = 150, L = 30, R = 12, T = 10, B = 26;
+  const x = i => h.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (h.length - 1);
+  const y = v => T + (100 - v) * (H - T - B) / 100;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overall readiness at each term review">`;
+  [0, 25, 50, 75, 100].forEach(v => svg += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L - 5}" y="${y(v) + 3}" text-anchor="end">${v}</text>`);
+  const pts = h.map((p, i) => `${x(i)},${y(p.overall)}`).join(" ");
+  svg += `<polygon points="${x(0)},${y(0)} ${pts} ${x(h.length - 1)},${y(0)}" fill="var(--navy)" fill-opacity="0.12"/>`;
+  svg += `<polyline points="${pts}" fill="none" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  h.forEach((p, i) => {
+    const last = i === h.length - 1;
+    svg += `<circle cx="${x(i)}" cy="${y(p.overall)}" r="${last ? 5 : 3.5}" fill="${last ? "var(--gold)" : "var(--navy)"}"/>`;
+    if (h.length <= 6 || i === 0 || last) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${p.date.slice(2, 7)}</text>`;
+  });
+  svg += `<text x="${x(h.length - 1)}" y="${y(h[h.length - 1].overall) - 9}" text-anchor="middle" style="fill:var(--fg);font-weight:700">${h[h.length - 1].overall}%</text></svg>`;
+  el.innerHTML = svg;
+  document.getElementById("histList").innerHTML = h.slice().reverse().map(p =>
+    `<li><span>${p.date} · Grade ${p.grade}</span><span><strong>${p.overall}%</strong> <button type="button" data-del="${p.date}" aria-label="Remove review ${p.date}">remove</button></span></li>`).join("");
+}
+
+function renderAll() { renderProfile(); renderAreas(); renderSummary(); renderHistory(); }
+function refresh() { persist(); renderSummary(); renderHistory(); }
+
+document.getElementById("areas").addEventListener("click", e => {
+  const b = e.target.closest("button[data-key]"); if (!b) return;
+  const s = cur(), key = b.dataset.key, l = +b.dataset.l;
+  s.levels[key] = l;
+  b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  b.parentElement.nextElementSibling.textContent = LEVELS[l];
+  const a = AREAS.find(a => key.startsWith(a.id + "-")), r = areaScore(s, a);
+  b.closest(".area").querySelector(".meta span:last-child").textContent = `${r.sum}/${r.max} pts · ${r.pct}%`;
+  refresh();
+});
+document.getElementById("areas").addEventListener("input", e => {
+  const t = e.target; if (!t.dataset.f) return;
+  const s = cur(); (s.notes[t.dataset.key] ||= {})[t.dataset.f] = t.value; persist();
+});
+document.getElementById("pName").addEventListener("input", e => { cur().name = e.target.value; persist(); const o = document.querySelector(`#studentPick option[value="${cur().id}"]`); if (o) o.textContent = e.target.value || "Unnamed child"; });
+document.getElementById("pGrade").addEventListener("change", e => { cur().grade = +e.target.value; refresh(); });
+document.getElementById("pPath").addEventListener("change", e => { cur().path = e.target.value; persist(); renderAreas(); renderSummary(); });
+document.getElementById("pSpike").addEventListener("change", e => { cur().spike = e.target.value; persist(); renderAreas(); renderSummary(); });
+document.getElementById("pDream").addEventListener("input", e => { cur().dream = e.target.value; persist(); });
+document.getElementById("studentPick").addEventListener("change", e => { state.active = e.target.value; persist(); renderAll(); });
+document.getElementById("addStudent").addEventListener("click", () => {
+  const s = blankStudent("New child"); state.students.push(s); state.active = s.id; persist(); renderAll();
+  document.getElementById("pName").select(); toast("Added a new child. Type their name above.");
+});
+document.getElementById("startFresh").addEventListener("click", () => {
+  const ex = cur(); const s = blankStudent("");
+  state.students = state.students.filter(x => x.id !== ex.id).concat(s); state.active = s.id; persist(); renderAll();
+  document.getElementById("pName").focus(); toast("Fresh tracker ready. Enter your child's name.");
+});
+document.getElementById("saveTerm").addEventListener("click", () => {
+  const s = cur(), date = new Date().toISOString().slice(0, 10), areas = {};
+  AREAS.forEach(a => areas[a.id] = areaScore(s, a).pct);
+  s.history = s.history.filter(h => h.date !== date).concat({ date, grade: s.grade, overall: overall(s), areas });
+  refresh(); toast(`Term review saved: ${overall(s)}% on ${date}.`);
+});
+document.getElementById("histList").addEventListener("click", e => {
+  const b = e.target.closest("button[data-del]"); if (!b) return;
+  if (b.dataset.armed) { cur().history = cur().history.filter(h => h.date !== b.dataset.del); refresh(); toast("Review removed."); }
+  else { b.dataset.armed = "1"; b.textContent = "confirm remove"; }
+});
+document.querySelector(".bars, #bars").addEventListener("click", e => {
+  const a = e.target.closest("a[data-jump]"); if (!a) return; e.preventDefault();
+  document.getElementById("area-" + a.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+const bp = document.getElementById("backupPanel"), bt = document.getElementById("backupText"), bm = document.getElementById("backupMsg");
+document.getElementById("backupBtn").addEventListener("click", () => { bp.hidden = !bp.hidden; bt.value = JSON.stringify(state); bm.textContent = ""; });
+document.getElementById("copyBackup").addEventListener("click", () => {
+  bt.value = JSON.stringify(state);
+  const done = () => bm.textContent = "Copied. Paste it into an email or note to keep it safe.";
+  try { navigator.clipboard.writeText(bt.value).then(done, () => { bt.select(); bm.textContent = "Code selected. Press Ctrl+C (or Cmd+C) to copy."; }); }
+  catch (e) { bt.select(); bm.textContent = "Code selected. Press Ctrl+C (or Cmd+C) to copy."; }
+});
+function restore(text) {
+  try {
+    const d = JSON.parse(text);
+    if (!d || !Array.isArray(d.students) || !d.students.length) throw new Error();
+    state = d; if (!state.students.some(s => s.id === state.active)) state.active = state.students[0].id;
+    persist(); renderAll(); bm.textContent = "Restored."; toast("Tracker restored from backup.");
+  } catch (e) { bm.textContent = "That code isn't a valid tracker backup. Copy the whole code and try again."; }
+}
+document.getElementById("restoreBackup").addEventListener("click", () => restore(bt.value));
+document.getElementById("restoreFile").addEventListener("change", e => {
+  const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => restore(r.result); r.readAsText(f);
+});
+
+renderAll();
+</script>
