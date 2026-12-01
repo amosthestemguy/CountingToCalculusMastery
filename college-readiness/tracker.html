@@ -4,37 +4,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
 <style>
-/* Layout: one column on phones, a sticky readiness summary beside six area panels on wide screens. Brand: LIFE navy + gold. */
+/* Layout: profile strip, then a readiness sidebar beside a main column (year plan, colleges, key dates, focus areas). One column on phones. Brand: LIFE navy + gold. */
 :root {
-  --bg: #f3f5fa;
-  --surface: #ffffff;
-  --surface-2: #eef1f8;
-  --fg: #16213d;
-  --muted: #5b6684;
-  --line: #d9deeb;
-  --navy: #1b3a8a;
-  --navy-ink: #ffffff;
-  --gold: #d9a10b;
-  --orange: #e8731a;
-  --good: #1f8a5b;
-  --warn: #b7791f;
-  --bad: #c2410c;
-  --l0: #d9deeb; --l1: #b9c6e8; --l2: #7f97d6; --l3: #3d5fb8; --l4: #d9a10b;
+  --bg: #f3f5fa; --surface: #ffffff; --surface-2: #eef1f8; --fg: #16213d; --muted: #5b6684; --line: #d9deeb;
+  --navy: #1b3a8a; --navy-ink: #ffffff; --link: #1b3a8a; --gold: #d9a10b; --orange: #e8731a;
+  --good: #1f8a5b; --bad: #c2410c; --uk: #8a4b0f;
+  --l1: #b9c6e8; --l2: #7f97d6; --l3: #3d5fb8; --l4: #d9a10b;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --body: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d1426; --surface: #151f38; --surface-2: #1c2847; --fg: #e8ecf7; --muted: #a2acc8; --line: #2a3760;
-    --navy: #4f74d6; --navy-ink: #ffffff; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --warn: #e6b14a; --bad: #f08a5d;
-    --l0: #2a3760; --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
+    --navy: #4f74d6; --navy-ink: #ffffff; --link: #9db4f5; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --bad: #f08a5d; --uk: #f0b26a;
+    --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #0d1426; --surface: #151f38; --surface-2: #1c2847; --fg: #e8ecf7; --muted: #a2acc8; --line: #2a3760;
-  --navy: #4f74d6; --navy-ink: #ffffff; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --warn: #e6b14a; --bad: #f08a5d;
-  --l0: #2a3760; --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
+  --navy: #4f74d6; --navy-ink: #ffffff; --link: #9db4f5; --gold: #f0bd2e; --orange: #f59a4a; --good: #4cc38a; --bad: #f08a5d; --uk: #f0b26a;
+  --l1: #3a4f8a; --l2: #5675c8; --l3: #7f9cf0; --l4: #f0bd2e;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -48,9 +38,7 @@ button { cursor: pointer; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-end; justify-content: space-between; padding-bottom: 16px; border-bottom: 3px solid var(--gold); }
 .brand { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .eyebrow { font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
-.brand h1 { font-size: clamp(24px, 4vw, 34px); color: var(--navy); }
-:root[data-theme="dark"] .brand h1 { color: var(--fg); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand h1 { color: var(--fg); } }
+.brand h1 { font-size: clamp(24px, 4vw, 34px); color: var(--link); }
 .brand p { margin: 0; color: var(--muted); }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn { border: 1px solid var(--line); background: var(--surface); padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 14px; }
@@ -60,16 +48,26 @@ button { cursor: pointer; }
 
 .banner { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px dashed var(--gold); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
 
-.profile { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.profile { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
 .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .field label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .field input, .field select { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px 10px; width: 100%; }
 
-.grid { margin-top: 18px; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 18px; align-items: start; }
+.jump { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 700; }
+.jump a { color: var(--link); text-decoration: none; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+.jump a:hover { border-color: var(--navy); }
+
+.grid { margin-top: 16px; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 18px; align-items: start; }
 @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
-.panel h2 { font-size: 18px; margin-bottom: 10px; }
+.main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; scroll-margin-top: 16px; }
+.panel > h2 { font-size: 18px; margin-bottom: 10px; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+.panel-head h2 { font-size: 21px; }
+.kicker { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); }
+.small { font-size: 13px; color: var(--muted); }
+.lead { margin: 0 0 12px; }
 
 .score { display: flex; gap: 16px; align-items: center; }
 .ring { flex: none; }
@@ -77,14 +75,13 @@ button { cursor: pointer; }
 .score-copy { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .pill { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: .04em; padding: 3px 10px; border-radius: 999px; width: fit-content; }
 .pill.ahead { background: color-mix(in srgb, var(--good) 18%, transparent); color: var(--good); }
-.pill.on { background: color-mix(in srgb, var(--navy) 18%, transparent); color: var(--navy); }
+.pill.on { background: color-mix(in srgb, var(--navy) 18%, transparent); color: var(--link); }
 .pill.behind { background: color-mix(in srgb, var(--bad) 16%, transparent); color: var(--bad); }
-.small { font-size: 13px; color: var(--muted); }
 
-.bars { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+.bars { display: flex; flex-direction: column; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: minmax(0,1fr) 44px; gap: 4px 10px; align-items: center; font-size: 13px; }
 .bar-row a { color: var(--fg); text-decoration: none; font-weight: 700; overflow-wrap: anywhere; }
-.bar-row a:hover { color: var(--navy); }
+.bar-row a:hover { color: var(--link); }
 .bar-row .pct { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
 .track { grid-column: 1 / -1; position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
 .track i { position: absolute; inset: 0 auto 0 0; background: var(--navy); border-radius: 4px; transition: width .3s; }
@@ -95,6 +92,59 @@ button { cursor: pointer; }
 .steps li { border-left: 4px solid var(--orange); background: var(--surface-2); padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: 14px; }
 .steps b { display: block; }
 
+/* Year plan */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.card { border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 8px; padding: 10px 12px; background: var(--surface); }
+.card:nth-child(3n+2) { border-top-color: var(--gold); }
+.card:nth-child(3n) { border-top-color: var(--orange); }
+.card h3 { font-size: 15px; margin-bottom: 4px; }
+.card p { margin: 0; font-size: 14px; }
+.card .now { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); }
+.strip { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.strip div { background: var(--surface-2); padding: 8px 10px; font-size: 13px; }
+.strip b { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.note { margin: 10px 0 0; font-size: 13px; color: var(--muted); font-style: italic; }
+
+/* Colleges */
+.chip-groups { display: flex; flex-direction: column; gap: 10px; }
+.chip-group b { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
+.chip[aria-pressed="true"] { background: var(--navy); color: var(--navy-ink); border-color: var(--navy); }
+.chip[aria-pressed="true"]::before { content: "✓ "; }
+.alert { margin-top: 12px; border-radius: 8px; padding: 10px 12px; font-size: 14px; background: color-mix(in srgb, var(--bad) 12%, transparent); border-left: 4px solid var(--bad); }
+.recs { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.rec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.rec h3 { font-size: 15px; }
+.rec p, .rec ul { margin: 4px 0 0; font-size: 14px; grid-column: 1 / -1; }
+.rec ul { padding-left: 18px; }
+.when { font-size: 12px; font-weight: 900; color: var(--orange); white-space: nowrap; align-self: start; }
+.sys { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: .08em; padding: 1px 6px; border-radius: 4px; margin-right: 6px; vertical-align: 2px; }
+.sys.us { background: color-mix(in srgb, var(--navy) 16%, transparent); color: var(--link); }
+.sys.uk { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--uk); }
+.sys.all { background: var(--surface-2); color: var(--muted); }
+.empty { padding: 14px; border: 1px dashed var(--line); border-radius: 8px; color: var(--muted); font-size: 14px; margin-top: 12px; }
+
+/* Timeline */
+.years { display: flex; flex-direction: column; gap: 8px; }
+.years details { border: 1px solid var(--line); border-radius: 8px; }
+.years summary { cursor: pointer; padding: 8px 12px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.years summary span { font-weight: 400; color: var(--muted); font-size: 13px; }
+.tl { list-style: none; margin: 0; padding: 0 12px 10px; }
+.tl li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.tl li:first-child { border-top: 0; }
+.tl .d { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 13px; }
+.tl li.past { color: var(--muted); }
+.tl li.past .d::after { content: " · passed"; font-weight: 400; }
+.tl li.next { background: color-mix(in srgb, var(--gold) 14%, transparent); margin: 0 -12px; padding-inline: 12px; }
+.tl li.next .d::after { content: " · next"; color: var(--orange); }
+@media (max-width: 520px) { .tl li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+.countdown { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.countdown div { flex: 1 1 140px; background: var(--surface-2); border-radius: 8px; padding: 8px 12px; }
+.countdown strong { display: block; font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums; }
+.countdown span { font-size: 12px; color: var(--muted); }
+
+/* Focus areas */
 .areas { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .area { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; scroll-margin-top: 16px; }
 .area-head { background: var(--navy); color: var(--navy-ink); padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
@@ -106,7 +156,7 @@ button { cursor: pointer; }
 .item { padding: 10px 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center; }
 .item:first-child { border-top: 0; }
 .item-name { font-weight: 700; min-width: 0; }
-.item-name small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.tag-now { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: var(--orange); border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; vertical-align: 2px; }
 .levels { display: flex; gap: 3px; }
 .levels button { width: 34px; height: 30px; border: 1px solid var(--line); background: var(--surface-2); border-radius: 6px; font-weight: 900; font-size: 13px; color: var(--muted); }
 .levels button[aria-pressed="true"] { color: #fff; border-color: transparent; }
@@ -117,9 +167,7 @@ button { cursor: pointer; }
 .levels button[data-l="4"][aria-pressed="true"] { background: var(--l4); color: #1b1300; }
 .levels-label { grid-column: 2; font-size: 12px; color: var(--muted); text-align: right; }
 details.notes { grid-column: 1 / -1; font-size: 14px; }
-details.notes summary { cursor: pointer; color: var(--navy); font-weight: 700; font-size: 13px; width: fit-content; }
-:root[data-theme="dark"] details.notes summary { color: var(--l3); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) details.notes summary { color: var(--l3); } }
+details.notes summary { cursor: pointer; color: var(--link); font-weight: 700; font-size: 13px; width: fit-content; }
 .note-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
 .note-grid textarea { width: 100%; min-height: 64px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; resize: vertical; }
 .idea { grid-column: 1 / -1; margin-top: 4px; background: var(--surface-2); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
@@ -128,9 +176,6 @@ details.notes summary { cursor: pointer; color: var(--navy); font-weight: 700; f
   .item { grid-template-columns: minmax(0, 1fr); }
   .levels-label { grid-column: 1; text-align: left; }
 }
-
-.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--muted); }
-.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
 
 .history svg { width: 100%; height: auto; display: block; }
 .history svg text { fill: var(--muted); font-size: 10px; font-family: var(--body); }
@@ -142,9 +187,8 @@ details.notes summary { cursor: pointer; color: var(--navy); font-weight: 700; f
 .sheet textarea { width: 100%; min-height: 120px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 8px 16px; border-radius: 8px; font-weight: 700; font-size: 14px; }
-.confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; }
 footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: 13px; }
-footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
+footer strong { letter-spacing: .3em; color: var(--link); font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
 </style>
 
@@ -153,7 +197,7 @@ footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
     <div class="brand">
       <span class="eyebrow">Learning Institute for Excellence · Grades 5–12</span>
       <h1>Top-University Readiness Tracker</h1>
-      <p>Rate each focus area, watch readiness grow, and always know the next step.</p>
+      <p>Pick your grade, graduation year and colleges. The plan, dates and application advice adjust to you.</p>
     </div>
     <div class="tools">
       <select id="studentPick" class="btn" aria-label="Choose student"></select>
@@ -164,7 +208,7 @@ footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
   </header>
 
   <div class="banner" id="exampleBanner" hidden>
-    <span><strong>Example student.</strong> These ratings are sample data to show how the tracker works. Start fresh for your own child.</span>
+    <span><strong>Example student.</strong> These ratings and colleges are sample data to show how the tracker works. Start fresh for your own child.</span>
     <button class="btn primary" id="startFresh">Start with my child</button>
   </div>
 
@@ -185,12 +229,18 @@ footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
 
   <section class="profile" aria-label="Student profile">
     <div class="field"><label for="pName">Student name</label><input id="pName" autocomplete="off"></div>
-    <div class="field"><label for="pGrade">Grade</label><select id="pGrade"></select></div>
-    <div class="field"><label for="pPath">Target path</label>
-      <select id="pPath"><option value="us">United States</option><option value="uk">United Kingdom</option><option value="both">Both US and UK</option></select></div>
+    <div class="field"><label for="pGrade">Current grade</label><select id="pGrade"></select></div>
+    <div class="field"><label for="pGrad">High school graduation</label><select id="pGrad"></select></div>
+    <div class="field"><label for="pSubject">Intended subject</label><input id="pSubject" placeholder="e.g. Mathematics, Engineering" autocomplete="off"></div>
     <div class="field"><label for="pSpike">Our spike (go deep here)</label><select id="pSpike"></select></div>
-    <div class="field"><label for="pDream">Dream universities</label><input id="pDream" placeholder="e.g. MIT, Oxford" autocomplete="off"></div>
   </section>
+
+  <nav class="jump" aria-label="Sections">
+    <a href="#plan" data-jump="plan">This year's plan</a>
+    <a href="#colleges" data-jump="colleges">Colleges and application advice</a>
+    <a href="#dates" data-jump="dates">Key dates</a>
+    <a href="#area-acad" data-jump="area-acad">Focus areas</a>
+  </nav>
 
   <div class="grid">
     <aside class="side">
@@ -228,155 +278,436 @@ footer strong { letter-spacing: .3em; color: var(--navy); font-size: 12px; }
       </div>
     </aside>
 
-    <main class="areas" id="areas"></main>
+    <div class="main">
+      <section class="panel" id="plan"></section>
+      <section class="panel" id="colleges"></section>
+      <section class="panel" id="dates"></section>
+      <main class="areas" id="areas"></main>
+    </div>
   </div>
 
   <footer>
     <p>Depth beats breadth: one area at Standout matters more than seven at Developing.</p>
-    <p>learningforexcellence.com</p>
+    <p>Admissions rules change every year. Confirm with each university and testing organisation for your entry year.</p>
+    <p>learningforexcellence.com · CountingToCalculus.org</p>
     <strong>IGNITE LIFELONG LEARNING</strong>
   </footer>
 </div>
 <div class="toast" id="toast" hidden></div>
 
 <script>
+/* ───────────── Focus areas (Top-University Plan + Path to the Ivy League, Oxford and Cambridge) ───────────── */
 const LEVELS = ["Not started", "Exploring", "Developing", "Strong", "Standout"];
-const LEVEL_HINT = [
-  "Nothing yet",
-  "Tried it; curious",
-  "Doing it regularly at school or club level",
-  "Consistent results; school or regional recognition",
-  "State, national or international recognition, or a real product others use"
-];
+const LEVEL_HINT = ["Nothing yet", "Tried it; curious", "Doing it regularly at school or club level",
+  "Consistent results; school or regional recognition", "State, national or international recognition, or a real product others use"];
+// Each item: [name, idea, grades when it matters most]
 const AREAS = [
   { id: "acad", name: "Academic Excellence", blurb: "Top of the class, advanced real work in the core subjects, and competitions that show genuine ability.", items: [
-    ["Top 5% of graduating class", "Track every grade weekly; fix a weak topic within 7 days, not at the exam."],
-    ["Advanced work in Mathematics", "Work one year ahead (e.g. Counting to Calculus); 30 minutes of problem solving daily."],
-    ["Advanced work in Science", "One home experiment a month with a written lab report."],
-    ["Advanced work in English", "Read one classic a month and write a one-page response."],
-    ["Math competitions", "Grades 5–8: MATHCOUNTS or AMC 8. Grades 9–12: AMC 10/12 toward AIME."],
-    ["Science competitions", "School science fair, then the regional fair; join a Science Olympiad team."],
-    ["FIRST Robotics / FIRST LEGO League", "Join or start a team: FLL for ages 9–16, FRC or FTC in high school."]
+    ["Top 5% of graduating class", "From Grade 9 every grade is on the transcript. Track grades weekly; fix a weak topic within 7 days.", [9, 12]],
+    ["Advanced work in Mathematics", "Fast track: arithmetic and fractions by Grade 6, pre-algebra by 7, Algebra 1 by 8, so Calculus BC fits by Grade 11 (Counting to Calculus).", [5, 11]],
+    ["Advanced work in Science", "One experiment a month with a lab report; a lab science in Grade 9, then AP sciences.", [5, 12]],
+    ["Advanced work in English", "Read one classic a month and write a one-page response; AP English Language in Grade 11.", [5, 12]],
+    ["Math competitions", "Grades 5–8: Math Kangaroo, MATHCOUNTS, AMC 8. Grades 9–12: AMC 10/12 toward AIME and Olympiads.", [5, 12]],
+    ["Science competitions", "Science fairs in middle school; Olympiads and research competitions from Grade 10.", [5, 12]],
+    ["FIRST Robotics / FIRST LEGO League", "Join or start a team: FLL for ages 9–16, FRC or FTC in high school.", [5, 10]],
+    ["Super-curricular depth in your subject", "Read beyond the syllabus, take a free online university course, start a research question of your own. Oxbridge interviews draw on this.", [9, 12]]
   ]},
   { id: "lead", name: "Leadership", blurb: "Students who lead and serve, with the habits that make leadership last.", items: [
-    ["Peer mentoring", "Tutor a younger student one hour a week and keep a session log."],
-    ["Community involvement", "Pick one local cause and show up monthly for a full year."],
-    ["Leadership: study and read on it", "Read one leader biography per term; discuss it at dinner."],
-    ["Financial leadership", "Run a small budget: allowance, a savings goal, or a club treasury."],
-    ["Time management", "Plan the week every Sunday; review what slipped and why."],
-    ["Study skills", "Self-quiz (retrieval practice) instead of rereading notes."],
-    ["Note-taking skills", "Use Cornell notes in one subject for a month."],
-    ["Volunteering", "Log hours and write one reflection per activity."],
-    ["Collaboration opportunities", "Join a team project with a shared deliverable and a deadline."]
+    ["Peer mentoring", "Tutor a younger student one hour a week and keep a session log.", [8, 12]],
+    ["Community involvement", "Pick one local cause and show up monthly for a full year. Service that changes something counts most.", [7, 12]],
+    ["Leadership: study and read on it", "Read one leader biography per term; discuss it at dinner.", [5, 12]],
+    ["Financial leadership", "Run a small budget: allowance, a savings goal, or a club treasury.", [7, 12]],
+    ["Time management", "Plan the week every Sunday with a calendar; review what slipped and why.", [5, 12]],
+    ["Study skills", "Study routines and enough sleep; self-quiz instead of rereading notes.", [5, 10]],
+    ["Note-taking skills", "Use Cornell notes in one subject for a month.", [6, 10]],
+    ["Volunteering", "Start one service commitment in Grade 9 and keep it for years; log hours and reflections.", [8, 12]],
+    ["Collaboration opportunities", "Grade 10: move from member to leader in 1–2 activities; start a project with real, measurable impact.", [9, 12]]
   ]},
   { id: "rel", name: "College Relationships", blurb: "People and institutions in your child's field open doors through internships, mentoring and real exposure.", items: [
-    ["Internships", "Ask a local lab, clinic or tech firm for a summer shadowing week (age 15+)."],
-    ["Mentoring by students and graduates of top universities", "Find one alumnus through school, community or LinkedIn; meet once a term."],
-    ["Volunteering in college activities", "Help at a university open day, science festival or outreach event."],
-    ["Campus visits and university events", "Attend one public lecture or campus visit a year; write down what you learned."]
+    ["Internships", "Ask a local lab, clinic or tech firm for a summer shadowing week (age 15+).", [10, 12]],
+    ["Mentoring by students and graduates of top universities", "Find one alumnus through school, community or LinkedIn; meet once a term.", [8, 12]],
+    ["Volunteering in college activities", "Help at a university open day, science festival or outreach event.", [8, 12]],
+    ["Campus visits and university events", "Attend one public lecture or campus visit a year; write down what you learned.", [9, 11]]
   ]},
-  { id: "life", name: "Life Outside the Classroom", blurb: "Sports, music, languages and mind-sports show discipline, creativity and range.", items: [
-    ["Sports / athletics", "Commit to one sport for a full season and track a personal best."],
-    ["Music", "20 minutes of daily practice; a graded exam or recital each year."],
-    ["Information technology", "Build one small app or website; learn Python through a real project."],
-    ["Multilingual ability", "15 minutes a day in a second language; sit a proficiency test."],
-    ["Scrabble / Chess", "Join a club and play one rated tournament a term."],
-    ["Spelling championships", "Enter the school spelling bee; study root words and their origins."],
-    ["Theater arts", "Audition for the school play or join a drama workshop."]
+  { id: "life", name: "Life Outside the Classroom", blurb: "Sports, music, languages and mind-sports show discipline, creativity and range. Ivies value depth in 2–3 activities over years.", items: [
+    ["Sports / athletics", "Commit to one sport for a full season and track a personal best.", [5, 12]],
+    ["Music", "20 minutes of daily practice; a graded exam or recital each year.", [5, 12]],
+    ["Information technology", "Learn to code through a real project; AP Computer Science A in Grade 10.", [5, 12]],
+    ["Multilingual ability", "15 minutes a day in a second language every year; sit a proficiency test.", [5, 12]],
+    ["Scrabble / Chess", "Join a club and play one rated tournament a term.", [5, 10]],
+    ["Spelling championships", "Enter the school spelling bee; study root words and their origins.", [5, 8]],
+    ["Theater arts", "Audition for the school play or join a drama workshop.", [5, 12]]
   ]},
   { id: "comm", name: "Communication", blurb: "Speaking and writing well multiplies everything else.", items: [
-    ["Public speaking", "Present one topic to the family each month; then debate club or Toastmasters Youth."],
-    ["Creative writing", "Write 300 words a week; enter one writing contest a year."],
-    ["Publications", "Start a blog or school-paper column; submit to a student journal."],
-    ["Reading", "20 minutes daily; keep a reading list with a one-line review per book."]
+    ["Public speaking", "Present one topic to the family each month; then debate club or Toastmasters Youth. Practise explaining ideas aloud for interviews.", [5, 12]],
+    ["Creative writing", "Write 300 words a week; enter essay prizes and one writing contest a year.", [5, 12]],
+    ["Publications", "Start a blog or school-paper column; submit to a student journal.", [9, 12]],
+    ["Reading", "Read 20–30 serious books a year: classics, history, science, biographies. Keep a reading log.", [5, 12]]
   ]},
-  { id: "app", name: "Academic Record & Application Strategy", blurb: "The formal record and a well-told story carry the decision. Decide early: US, UK, or both.", items: [
-    ["Standardized testing: SAT / ACT", "PSAT in grade 10; one timed practice section a week from grade 10."],
-    ["Advanced coursework: AP / IB / A-Levels and GPA", "Map the hardest sensible course path from grade 9 with the counselor."],
-    ["UK path: TMUA / ESAT and predicted grades", "Past papers from grade 11; ask teachers early what predicted grades require."],
-    ["Signature project", "Pick one question in the spike area; ship a first version within 3 months."],
-    ["Application essay and personal narrative", "Journal turning points from grade 9; draft essays the summer before grade 12."],
-    ["Letters of recommendation", "Visit office hours and share projects with 2–3 teachers over years."],
-    ["Summer programs: RSI, SUMaC, COSMOS, pre-college", "List deadlines each autumn; most close January–March."],
-    ["Application logistics and financial aid", "Build a deadline calendar in grade 11; use net-price calculators and scholarship lists."]
+  { id: "app", name: "Academic Record & Application Strategy", blurb: "The formal record and a well-told story carry the decision. Your colleges below decide which of these apply.", items: [
+    ["Four-year high school course plan", "By Grade 8, map Grades 9–12 with the most demanding options available (see the sample course plan in This year's plan).", [7, 9], "all"],
+    ["Advanced coursework: AP / IB / A-Levels and GPA", "One AP in Grade 9 if ready, 2–3 in Grade 10, 3–5 in Grade 11, more in 12. Junior-year grades weigh most.", [9, 12], "all"],
+    ["Standardized testing: SAT / ACT", "PSAT 10, then PSAT/NMSQT in October of Grade 11; aim for a top SAT/ACT score in one sitting by spring of Grade 11.", [10, 12], "all"],
+    ["AP 5s for Oxford / Cambridge", "Cambridge: at least five AP 5s related to the course. Oxford: typically 5s in three or four. Plan the key APs for Grades 11–12.", [10, 12], "uk"],
+    ["UK admissions test (e.g. ESAT, TMUA)", "Check your course page; register by late September of Grade 12 and do past papers from Grade 11.", [11, 12], "uk"],
+    ["Signature project", "Pick one question in the spike area; ship a first version within 3 months. Initiative: something you started.", [9, 12], "all"],
+    ["Common App essay and supplements", "Keep a journal of turning points from Grade 9; draft in the summer before Grade 12.", [11, 12], "us"],
+    ["UCAS personal statement", "About the subject, not you in general. Draft in the summer before Grade 12; due 15 October.", [11, 12], "uk"],
+    ["Letters of recommendation", "Two teachers who know your thinking. Build the relationship over years; ask in spring of Grade 11.", [10, 12], "all"],
+    ["Summer programs: RSI, SUMaC, COSMOS, pre-college", "List deadlines each autumn; most close January–March.", [9, 11], "all"],
+    ["College list", "Ivies plus a balanced list. Choose Oxford OR Cambridge and the exact course by the end of Grade 11.", [11, 12], "all"],
+    ["Interview preparation", "Oxbridge: academic interview in December. Ivies: alumni conversations. Practise talking through problems out loud.", [11, 12], "all"],
+    ["Application logistics and financial aid", "Net price calculators early; FAFSA and CSS Profile in Grade 12; budget international fees for the UK.", [11, 12], "all"]
   ]}
 ];
 const TARGETS = { 5: [15, 25], 6: [15, 25], 7: [25, 40], 8: [25, 40], 9: [40, 60], 10: [40, 60], 11: [60, 80], 12: [75, 100] };
-const GRADE_FOCUS = {
-  5: "reading habit, math fluency, and trying many activities", 6: "reading habit, math fluency, and trying many activities",
-  7: "working ahead in math, first competitions, and choosing 2–3 activities to keep", 8: "working ahead in math, first competitions, and choosing 2–3 activities to keep",
-  9: "rigorous courses, choosing the spike, and starting a signature project", 10: "rigorous courses, the signature project, and the PSAT",
-  11: "SAT/ACT or UK tests, a summer program, a leadership role, and recommenders", 12: "essays, applications, financial aid, and finishing the signature project"
-};
-const KEY = "life-readiness-tracker-v1";
 
+/* ───────────── Year-by-year plan (from the Path to the Ivy League, Oxford and Cambridge guide) ───────────── */
+const MATH_BY_GRADE = {
+  5: "Master arithmetic and fractions by Grade 6. Then pre-algebra by Grade 7, Algebra 1 by Grade 8, so Calculus BC fits by Grade 11.",
+  6: "Finish arithmetic and fractions this year and begin pre-algebra, so it is solid by Grade 7.",
+  7: "Pre-algebra this year; Algebra 1 next year, so Calculus BC fits by Grade 11.",
+  8: "Algebra 1 this year. That keeps Geometry (9), Algebra 2 / Precalculus (10) and Calculus BC (11) on track."
+};
+function planFor(g) {
+  if (g <= 8) return { title: `Grade ${g}: build the launchpad`, cards: [
+    ["Maths on the fast track", MATH_BY_GRADE[g], true],
+    ["Reading habit", "Read 20–30 serious books a year: classics, history, science, biographies. Keep a reading log."],
+    ["Curiosity", "Explore science, history, languages, music and coding. Notice what you love; it may become the subject you apply for."],
+    ["Competitions", "Math Kangaroo, MATHCOUNTS, AMC 8, spelling bees, essay and science fairs."],
+    ["Habits and character", "Study routines, sleep, a calendar, honesty and service. These matter as much as grades."],
+    ["Plan high school", "By Grade 8, map a four-year course plan with the most demanding options available.", g === 8]
+  ], note: "Middle-school grades usually do not appear on the transcript, but the habits, maths level and reading do." };
+  return {
+    9: { title: "Grade 9: rigour from day one", cards: [
+      ["Transcript starts", "Every grade now counts. Take the most demanding courses and aim for A's.", true],
+      ["Maths and science", "Geometry or Algebra 2; a lab science. Stay on the calculus track."],
+      ["First AP (if offered)", "One AP where ready. Cambridge counts AP 5s taken within two years of starting university, so plan the important ones for Grades 11–12."],
+      ["Activities", "Try 3–4; keep the ones you love. Start a service commitment."],
+      ["Super-curricular", "Begin reading beyond the syllabus in your favourite subject. Note what you read."],
+      ["Summer", "A challenging summer: programme, project, job or service."]] },
+    10: { title: "Grade 10: go deep", cards: [
+      ["APs begin", "Two or three APs in core subjects. Keep top grades while the load rises."],
+      ["Testing", "PSAT 10 and practice SAT/ACT. Competitions: AMC 10/12, Olympiads, essay prizes."],
+      ["Choose a direction", "Decide your likely subject. Oxbridge wants depth in one; Ivies want a clear \"spike\".", true],
+      ["Lead", "Move from member to leader in 1–2 activities. Start a project with real impact."],
+      ["Super-curricular", "University-level reading, free online courses, a research question of your own."],
+      ["Summer", "Research, a selective summer programme, or a serious independent project."]] },
+    11: { title: "Grade 11: the decisive year", cards: [
+      ["Peak rigour", "Three to five APs, including those for your subject. Junior grades weigh most.", true],
+      ["SAT or ACT", "Aim for a top score in a single sitting (Oxford does not superscore). PSAT/NMSQT in October."],
+      ["AP exams in May", "Score 5s now count towards Oxbridge offers; more are added in Grade 12."],
+      ["College list", "Ivies plus a balanced list. Choose Oxford OR Cambridge and the exact course."],
+      ["Recommendations", "Two teachers who know your thinking. Ask in spring."],
+      ["Summer before 12", "Draft the Common App essay and UCAS personal statement; prepare for the Oxbridge admissions test."]] },
+    12: { title: "Grade 12: apply and finish strong", cards: [
+      ["Autumn applications", "UCAS by 15 October; Ivy early decision or action by 1 November; regular decision early January.", true],
+      ["Admissions tests", "Register by late September; sit in mid-October (e.g. ESAT, TMUA for some Cambridge courses)."],
+      ["Interviews", "Oxbridge interviews in December for shortlisted students; Ivy alumni interviews."],
+      ["Keep grades up", "Mid-year reports go to US colleges; Oxbridge offers are conditional on final AP results."],
+      ["May AP exams", "The Grade 12 APs often complete the Oxbridge offer conditions."],
+      ["Decide", "Oxbridge decisions in January; Ivy decisions in March–April; choose by 1 May."]] }
+  }[g];
+}
+const SUMMARY = {
+  mid: { Academics: "Algebra 1 by Grade 8; strong reading", Tests: "Math Kangaroo, MATHCOUNTS, AMC 8", "Beyond class": "Explore widely; build habits", Summer: "Reading, camps" },
+  9: { Academics: "Most demanding courses; A's", Tests: "Contests", "Beyond class": "3–4 activities; service", Summer: "Programme or project" },
+  10: { Academics: "2–3 APs; choose a subject", Tests: "PSAT 10, practice tests, AMC 10/12", "Beyond class": "Become a leader; start a project", Summer: "Research or selective programme" },
+  11: { Academics: "3–5 APs; peak grades", Tests: "SAT/ACT, PSAT/NMSQT, AP 5s", "Beyond class": "Impact; super-curricular depth", Summer: "Essays, personal statement, test prep" },
+  12: { Academics: "Strong finish; more AP 5s", Tests: "Oxbridge admissions test", "Beyond class": "Sustain leadership", Summer: "Prepare for university" }
+};
+const COURSES = { // sample STEM course plan
+  mid: { Maths: "Pre-algebra → Algebra 1", Science: "Life, earth, physical science", English: "Reading and writing", History: "World and US history", Other: "Language, music, coding" },
+  9: { Maths: "Geometry", Science: "Biology", English: "English 9", History: "World history", Other: "Language" },
+  10: { Maths: "Algebra 2 / Precalculus", Science: "AP Chemistry", English: "English 10", History: "AP World History", Other: "Language; AP CS A" },
+  11: { Maths: "AP Calculus BC", Science: "AP Physics C", English: "AP English Language", History: "AP US History", Other: "Language; AP Statistics" },
+  12: { Maths: "Linear Algebra, Multivariable (dual enrolment)", Science: "AP Biology or research", English: "AP English Literature", History: "AP Government / Economics", Other: "Capstone / independent research" }
+};
+
+/* ───────────── Colleges ───────────── */
+// early: type of early round. testFrom: first fall entry year SAT/ACT is required (per the LIFE guide, December 2026).
+const COLLEGES = [
+  { id: "harvard", name: "Harvard", sys: "us", group: "Ivy League", early: "REA", testFrom: 2025 },
+  { id: "yale", name: "Yale", sys: "us", group: "Ivy League", early: "SCEA", testFrom: 2025, testNote: "Yale's test-flexible policy also accepts AP or IB scores in place of the SAT/ACT." },
+  { id: "princeton", name: "Princeton", sys: "us", group: "Ivy League", early: "SCEA", testFrom: 2028 },
+  { id: "columbia", name: "Columbia", sys: "us", group: "Ivy League", early: "ED", testFrom: 2028 },
+  { id: "penn", name: "Penn", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
+  { id: "brown", name: "Brown", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
+  { id: "dartmouth", name: "Dartmouth", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
+  { id: "cornell", name: "Cornell", sys: "us", group: "Ivy League", early: "ED", testFrom: 2026 },
+  { id: "mit", name: "MIT", sys: "us", group: "Other US", early: "EA", testFrom: 2024, platform: "MIT's own application portal (not the Common App)" },
+  { id: "stanford", name: "Stanford", sys: "us", group: "Other US", early: "REA", testFrom: 2026 },
+  { id: "oxford", name: "Oxford", sys: "uk", group: "United Kingdom" },
+  { id: "cambridge", name: "Cambridge", sys: "uk", group: "United Kingdom" }
+];
+const EARLY_NAME = { REA: "Restrictive Early Action", SCEA: "Single-Choice Early Action", ED: "Early Decision (binding)", EA: "Early Action (non-binding)" };
+
+/* ───────────── State ───────────── */
+const KEY = "life-readiness-tracker-v1";
 const uid = () => Math.random().toString(36).slice(2, 10);
 const k = (a, i) => a + "-" + i;
+const TODAY = new Date();
+const SY_END = TODAY.getMonth() >= 7 ? TODAY.getFullYear() + 1 : TODAY.getFullYear(); // school year ends in this calendar year
+const gradYearFor = g => SY_END + (12 - g);
+const gradeFor = y => 12 - (y - SY_END);
 
 function blankStudent(name) {
-  return { id: uid(), name: name || "", grade: 7, path: "us", spike: "acad", dream: "", levels: {}, notes: {}, history: [] };
+  return { id: uid(), name: name || "", grade: 7, gradYear: gradYearFor(7), subject: "", spike: "acad", colleges: [], levels: {}, notes: {}, history: [] };
 }
 function exampleStudent() {
   const s = blankStudent("Example: Ada (sample data)");
-  s.grade = 8; s.spike = "acad"; s.dream = "MIT, Cambridge"; s.example = true;
-  const L = { acad: [2, 3, 2, 2, 3, 1, 2], lead: [2, 1, 1, 0, 2, 2, 1, 1, 2], rel: [0, 1, 0, 1], life: [2, 1, 2, 0, 3, 0, 0], comm: [1, 1, 0, 2], app: [0, 1, 0, 1, 0, 1, 0, 0] };
+  s.grade = 8; s.gradYear = gradYearFor(8); s.subject = "Mathematics"; s.spike = "acad"; s.example = true;
+  s.colleges = ["mit", "harvard", "princeton", "cambridge"];
+  const L = { acad: [2, 3, 2, 2, 3, 1, 2, 1], lead: [2, 1, 1, 0, 2, 2, 1, 1, 2], rel: [0, 1, 0, 1], life: [2, 1, 2, 0, 3, 0, 0], comm: [1, 1, 0, 2], app: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0] };
   for (const a in L) L[a].forEach((v, i) => s.levels[k(a, i)] = v);
-  s.notes[k("acad", 1)] = { now: "Finishing Algebra 1 a year early.", goal: "Geometry with Euclid by end of grade 8." };
+  s.notes[k("acad", 1)] = { now: "Finishing Algebra 1 a year early.", goal: "Geometry with Euclid by end of Grade 8." };
   s.history = [
-    { date: "2025-09-15", grade: 7, overall: 18, areas: {} },
-    { date: "2026-01-20", grade: 7, overall: 24, areas: {} },
-    { date: "2026-05-18", grade: 7, overall: 29, areas: {} }
+    { date: `${SY_END - 2}-09-15`, grade: 7, overall: 16 },
+    { date: `${SY_END - 1}-01-20`, grade: 7, overall: 21 },
+    { date: `${SY_END - 1}-05-18`, grade: 7, overall: 25 }
   ];
   return s;
 }
-
-let state;
-function load() {
-  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.students) && d.students.length) return d; } } catch (e) {}
-  const s = exampleStudent();
-  return { version: 1, students: [s], active: s.id };
+function migrate(d) {
+  const v1 = !d.version || d.version < 2;
+  d.students.forEach(s => {
+    if (v1) { // version 1 had 8 application items in a different order
+      const map = [2, 1, 4, 5, 6, 8, 9, 12], lv = {}, nt = {};
+      for (const key in s.levels || {}) { const [a, i] = key.split("-"); lv[a === "app" ? k(a, map[+i]) : key] = s.levels[key]; }
+      for (const key in s.notes || {}) { const [a, i] = key.split("-"); nt[a === "app" ? k(a, map[+i]) : key] = s.notes[key]; }
+      s.levels = lv; s.notes = nt;
+    }
+    if (!s.gradYear) s.gradYear = gradYearFor(s.grade || 7);
+    s.grade = Math.min(12, Math.max(5, gradeFor(s.gradYear)));
+    if (!Array.isArray(s.colleges)) s.colleges = s.path === "uk" ? ["oxford"] : [];
+    s.subject = s.subject || ""; s.levels ||= {}; s.notes ||= {}; s.history ||= [];
+  });
+  d.version = 2;
+  return d;
 }
+function load() {
+  try { const raw = localStorage.getItem(KEY); if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.students) && d.students.length) return migrate(d); } } catch (e) {}
+  const s = exampleStudent();
+  return { version: 2, students: [s], active: s.id };
+}
+let state = load();
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-state = load();
 const cur = () => state.students.find(s => s.id === state.active) || state.students[0];
+const chosen = s => COLLEGES.filter(c => s.colleges.includes(c.id));
+const systems = s => { const c = chosen(s); return { us: c.some(x => x.sys === "us"), uk: c.some(x => x.sys === "uk"), none: !c.length }; };
+// Which items count for this student: UK-only items need a UK college; US-only items need a US college. With no colleges picked, show everything.
+function itemApplies(s, item) {
+  const sys = item[3]; if (!sys || sys === "all") return true;
+  const S = systems(s); if (S.none) return true;
+  return S[sys];
+}
 
 function areaScore(s, a) {
-  const sum = a.items.reduce((t, _, i) => t + (s.levels[k(a.id, i)] || 0), 0);
-  return { sum, max: a.items.length * 4, pct: Math.round(100 * sum / (a.items.length * 4)) };
+  let sum = 0, n = 0;
+  a.items.forEach((it, i) => { if (itemApplies(s, it)) { n++; sum += s.levels[k(a.id, i)] || 0; } });
+  return { sum, max: n * 4, pct: n ? Math.round(100 * sum / (n * 4)) : 0 };
 }
 function overall(s) {
   let sum = 0, max = 0;
   AREAS.forEach(a => { const r = areaScore(s, a); sum += r.sum; max += r.max; });
-  return Math.round(100 * sum / max);
+  return max ? Math.round(100 * sum / max) : 0;
 }
 
+/* ───────────── Dates ───────────── */
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const D = (y, m, d) => new Date(y, m - 1, d || 1);
+function fmt(m) { return m.label || (m.day ? `${m.date.getDate()} ${MON[m.date.getMonth()]} ${m.date.getFullYear()}` : `${MON[m.date.getMonth()]} ${m.date.getFullYear()}`); }
+function milestones(s) {
+  const G = s.gradYear, S = systems(s), c = chosen(s);
+  const us = c.filter(x => x.sys === "us"), uk = c.filter(x => x.sys === "uk");
+  const earlyNames = us.map(x => `${x.name} (${x.early})`).join(", ");
+  const ukName = uk.length === 1 ? uk[0].name : "Oxford or Cambridge";
+  const m = [
+    { g: 8, date: D(G - 4, 4), t: "Map the four-year high school course plan with the most demanding options", sys: "all" },
+    { g: 8, date: D(G - 4, 6), t: "Algebra 1 complete, so Calculus BC fits by Grade 11", sys: "all" },
+    { g: 9, date: D(G - 4, 8, 15), t: "Grade 9 begins: the transcript starts and every grade counts", sys: "all" },
+    { g: 9, date: D(G - 3, 1, 15), label: `Jan–Mar ${G - 3}`, t: "Apply for a challenging summer: programme, project, job or service", sys: "all" },
+    { g: 9, date: D(G - 3, 5), t: "First AP exam, if offered and ready", sys: "all" },
+    { g: 10, date: D(G - 2, 1, 15), label: `Jan–Mar ${G - 2}`, t: "Selective summer programme and research applications (most close January–March)", sys: "all" },
+    { g: 10, date: D(G - 2, 2, 15), label: `Feb–Mar ${G - 2}`, t: "PSAT 10", sys: "all" },
+    { g: 10, date: D(G - 2, 5), t: "AP exams in two or three core subjects", sys: "all" },
+    { g: 11, date: D(G - 2, 10), t: "PSAT/NMSQT (National Merit qualifying test)", sys: "all" },
+    { g: 11, date: D(G - 1, 1, 15), label: `Jan–Mar ${G - 1}`, t: "Apply for the summer before Grade 12: research or a selective programme", sys: "all" },
+    { g: 11, date: D(G - 1, 3, 15), label: `Mar–Jun ${G - 1}`, t: "SAT or ACT: aim for a top score in one sitting", sys: "all" },
+    { g: 11, date: D(G - 1, 4), t: "Ask two teachers for recommendations", sys: "all" },
+    { g: 11, date: D(G - 1, 5), t: S.uk ? "AP exams (3–5); 5s now count toward Oxbridge offers" : "AP exams (3–5) in your strongest and intended subjects", sys: "all" },
+    { g: 11, date: D(G - 1, 6), t: "Final college list" + (S.uk || S.none ? "; choose Oxford OR Cambridge and the exact course" : ""), sys: "all" },
+    { g: 11, date: D(G - 1, 7), label: `Summer ${G - 1}`, t: "Draft essays" + (S.uk || S.none ? ", the UCAS personal statement and admissions-test prep" : "") + " before Grade 12", sys: "all" },
+    { g: 12, date: D(G - 1, 8, 1), day: true, t: "Common App opens" + (us.some(x => x.id === "mit") ? " (MIT's portal opens in summer too)" : ""), sys: "us" },
+    { g: 12, date: D(G - 1, 9, 20), label: `Late Sep ${G - 1}`, t: "Register for the UK admissions test, if your course needs one", sys: "uk" },
+    { g: 12, date: D(G - 1, 10, 1), label: `Oct ${G - 1}`, t: "FAFSA and CSS Profile: file early in the autumn", sys: "us" },
+    { g: 12, date: D(G - 1, 10, 15), day: true, t: `UCAS deadline for ${ukName}, 6 pm UK time`, sys: "uk" },
+    { g: 12, date: D(G - 1, 10, 16), label: `Mid-Oct ${G - 1}`, t: "UK admissions tests (e.g. ESAT, TMUA for some Cambridge courses)", sys: "uk" },
+    { g: 12, date: D(G - 1, 11, 1), day: true, t: "Early deadlines" + (earlyNames ? ": " + earlyNames : " (Early Decision / Early Action)"), sys: "us" },
+    { g: 12, date: D(G - 1, 11, 2), label: `Early Nov ${G - 1}`, t: "Written work due for some Oxbridge courses", sys: "uk" },
+    { g: 12, date: D(G - 1, 12, 1), label: `Dec ${G - 1}`, t: "Oxbridge shortlisting and academic interviews", sys: "uk" },
+    { g: 12, date: D(G - 1, 12, 15), label: `Mid-Dec ${G - 1}`, t: "Early round decisions released", sys: "us" },
+    { g: 12, date: D(G, 1, 1), label: `Early Jan ${G}`, t: "Regular decision deadlines (check each college's exact date)", sys: "us" },
+    { g: 12, date: D(G, 1, 15), label: `Mid-Jan ${G}`, t: "Oxbridge decisions", sys: "uk" },
+    { g: 12, date: D(G, 2), t: "Mid-year school report sent to US colleges: keep grades up", sys: "us" },
+    { g: 12, date: D(G, 3, 25), label: `Late Mar ${G}`, t: "Regular decisions released", sys: "us" },
+    { g: 12, date: D(G, 5, 1), day: true, t: "Choose your university (reply deadline)", sys: "us" },
+    { g: 12, date: D(G, 5, 5), label: `May ${G}`, t: "Final AP exams complete the Oxbridge offer conditions", sys: "uk" }
+  ];
+  return m.filter(x => x.sys === "all" || S.none || S[x.sys]).sort((a, b) => a.date - b.date);
+}
+function monthsUntil(date) { return Math.max(0, Math.round((date - TODAY) / (1000 * 60 * 60 * 24 * 30.44))); }
+
+/* ───────────── Application recommendations by chosen colleges ───────────── */
+function recommendations(s) {
+  const G = s.gradYear, c = chosen(s), S = systems(s);
+  const us = c.filter(x => x.sys === "us"), uk = c.filter(x => x.sys === "uk");
+  const R = [], warn = [];
+  if (uk.length === 2) warn.push("You can apply to Oxford or Cambridge in the same year, not both. Keep the one whose course fits best and remove the other.");
+  const restrictive = us.filter(x => x.early === "REA" || x.early === "SCEA");
+  if (restrictive.length && us.some(x => x.early === "ED" || x.early === "EA") || restrictive.length > 1)
+    warn.push(`Only one early application is possible here: ${restrictive.map(x => x.name).join(" and ")} use${restrictive.length > 1 ? "" : "s"} a restrictive early plan, which rules out early applications to other private colleges. Choose your single early college by the end of Grade 11.`);
+
+  // Platforms
+  const plat = [];
+  const ca = us.filter(x => !x.platform);
+  if (ca.length) plat.push(`<b>Common App</b> + college supplements: ${ca.map(x => x.name).join(", ")}`);
+  us.filter(x => x.platform).forEach(x => plat.push(`<b>${x.name}</b>: ${x.platform}`));
+  if (uk.length) plat.push(`<b>UCAS</b>: one course at ${uk.map(x => x.name).join(" or ")}${uk.some(x => x.id === "cambridge") ? ", then the My Cambridge Application shortly after" : ""}`);
+  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Where you apply", when: `Grade 12 · ${G - 1}`, list: plat });
+
+  // Early round
+  if (us.length) {
+    const items = us.map(x => `<b>${x.name}</b>: ${EARLY_NAME[x.early]}, 1 Nov ${G - 1}; regular decision early Jan ${G}`);
+    let p = "Early Decision is binding: use it only for a clear first choice after running its net price calculator. Restrictive and single-choice early action are non-binding but limit other early applications.";
+    if (us.some(x => x.id === "mit")) p += " MIT's early action is non-binding and can sit alongside Early Decision elsewhere, but not alongside a restrictive plan.";
+    R.push({ sys: "us", h: "Early round strategy", when: `Decide by summer ${G - 1}`, list: items, p });
+  }
+
+  // Testing
+  const t = [];
+  us.forEach(x => t.push(`<b>${x.name}</b>: ${G >= x.testFrom ? `SAT or ACT required for fall ${G} entry` : `test-optional for fall ${G} entry; submit a strong score anyway`}.${x.testNote ? " " + x.testNote : ""}`));
+  if (uk.some(x => x.id === "cambridge")) t.push("<b>Cambridge</b>: at least five AP exams at score 5 in subjects related to the course, plus a high SAT or ACT. All test sittings are disclosed.");
+  if (uk.some(x => x.id === "oxford")) t.push("<b>Oxford</b>: typically AP 5s in three or four subjects, often with a high SAT or ACT. Oxford does not superscore: the SAT total must come from one sitting.");
+  if (uk.length) t.push(`<b>Admissions test</b>: many courses need one (e.g. ESAT, TMUA). Register by late September ${G - 1}; sit it in mid-October.`);
+  if (t.length) R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Testing you need", when: `SAT/ACT by spring ${G - 1}`, list: t,
+    p: s.grade <= 10 ? `Now (Grade ${s.grade}): keep maths on the calculus track and plan which APs fall in Grades 10–12, so the scores land in time.` : "" });
+
+  // Writing
+  const w = [];
+  if (us.length) w.push(`<b>US personal essay</b>${ca.length ? " (Common App)" : ""}: a story about you; plus supplements for ${us.filter(x => x.id !== "mit").map(x => x.name).join(", ") || "each college"}${us.some(x => x.id === "mit") ? "; MIT asks for short answers on its portal" : ""}.`);
+  if (uk.length) w.push(`<b>UCAS personal statement</b>: three questions about why you want to study ${s.subject || "your subject"} and how you have explored it. Little weight on unrelated activities.`);
+  if (S.us && S.uk) w.push("Write the UCAS statement first: it is due 15 October, two weeks before the US early deadline.");
+  if (w.length) R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Essays and statements", when: `Draft summer ${G - 1}`, list: w });
+
+  // What they value beyond class
+  const v = [];
+  if (us.length) v.push("<b>Ivies and US colleges</b>: depth in 2–3 activities over years, leadership with measurable results, service that changes something, a clear spike, and something you started.");
+  if (uk.length) v.push(`<b>${uk.map(x => x.name).join(" / ")}</b>: super-curricular work in ${s.subject || "the subject"}: reading far beyond the syllabus, online university courses, Olympiads, essay prizes, research.`);
+  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "What to build beyond class", when: `Now · Grade ${s.grade}`, list: v });
+
+  // Interviews
+  const iv = [];
+  if (us.length) iv.push(`<b>US</b>: optional alumni interviews${us.some(x => x.id === "mit") ? "; MIT interviews with an Educational Counselor" : ""}, usually after you apply.`);
+  if (uk.length) iv.push(`<b>${uk.map(x => x.name).join(" / ")}</b>: academic interview in December ${G - 1} for shortlisted students. Practise solving unfamiliar problems out loud.`);
+  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Interviews", when: `Nov–Dec ${G - 1}`, list: iv });
+
+  // Cost
+  const cst = [];
+  if (us.length) cst.push("<b>US</b>: many of the most selective universities offer generous need-based aid. Run each net price calculator early; file the FAFSA and CSS Profile in Grade 12.");
+  if (uk.length) cst.push("<b>UK</b>: US students pay international tuition plus a college fee and living costs. Scholarships are limited, so plan the budget before applying.");
+  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Planning for cost", when: s.grade >= 11 ? `Now · ${G - 1}` : "Start the conversation now", list: cst });
+
+  if (us.length) R.push({ sys: "us", h: "Balance the list", when: `By Jun ${G - 1}`, list: [`Every college here admits a small share of applicants. Add strong-fit universities where ${s.name ? s.name.split(" ")[0] : "your child"} would be happy and likely admitted.`] });
+  return { R, warn };
+}
+
+/* ───────────── Rendering ───────────── */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 function toast(msg) {
   const t = document.getElementById("toast"); t.textContent = msg; t.hidden = false;
   clearTimeout(toast._t); toast._t = setTimeout(() => t.hidden = true, 2200);
 }
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const sysTag = x => `<span class="sys ${x}">${x === "us" ? "US" : x === "uk" ? "UK" : "BOTH"}</span>`;
 
 function renderProfile() {
   const s = cur();
-  const pick = document.getElementById("studentPick");
-  pick.innerHTML = state.students.map(x => `<option value="${x.id}"${x.id === s.id ? " selected" : ""}>${esc(x.name || "Unnamed child")}</option>`).join("");
+  document.getElementById("studentPick").innerHTML = state.students.map(x => `<option value="${x.id}"${x.id === s.id ? " selected" : ""}>${esc(x.name || "Unnamed child")}</option>`).join("");
   document.getElementById("pName").value = s.name;
   document.getElementById("pGrade").innerHTML = [5, 6, 7, 8, 9, 10, 11, 12].map(g => `<option value="${g}"${g == s.grade ? " selected" : ""}>Grade ${g}</option>`).join("");
-  document.getElementById("pPath").value = s.path;
+  document.getElementById("pGrad").innerHTML = [5, 6, 7, 8, 9, 10, 11, 12].map(g => gradYearFor(g)).reverse().map(y => `<option value="${y}"${y == s.gradYear ? " selected" : ""}>Class of ${y}</option>`).join("");
+  document.getElementById("pSubject").value = s.subject || "";
   document.getElementById("pSpike").innerHTML = AREAS.map(a => `<option value="${a.id}"${a.id === s.spike ? " selected" : ""}>${a.name}</option>`).join("");
-  document.getElementById("pDream").value = s.dream || "";
   document.getElementById("exampleBanner").hidden = !s.example;
+}
+
+function renderPlan() {
+  const s = cur(), p = planFor(s.grade), key = s.grade <= 8 ? "mid" : s.grade;
+  const sum = SUMMARY[key], crs = COURSES[key];
+  document.getElementById("plan").innerHTML = `
+    <div class="panel-head"><div><span class="kicker">This year · ${SY_END - 1}–${String(SY_END).slice(2)} · Class of ${s.gradYear}</span><h2>${p.title}</h2></div>
+      <span class="small">${s.grade === 12 ? "Applications this autumn" : `${12 - s.grade} year${12 - s.grade > 1 ? "s" : ""} until Grade 12`}</span></div>
+    <div class="cards">${p.cards.map(([h, t, now]) => `<div class="card"><h3>${h}</h3><p>${esc(t)}</p>${now ? '<span class="now">Priority this year</span>' : ""}</div>`).join("")}</div>
+    <div class="strip" aria-label="At a glance">${Object.entries(sum).map(([h, t]) => `<div><b>${h}</b>${esc(t)}</div>`).join("")}</div>
+    <p class="note" style="font-style:normal;font-weight:700">Sample STEM course plan for Grade ${s.grade <= 8 ? "5–8" : s.grade}</p>
+    <div class="strip" style="margin-top:6px" aria-label="Sample STEM course plan">${Object.entries(crs).map(([h, t]) => `<div><b>${h}</b>${esc(t)}</div>`).join("")}</div>
+    ${p.note ? `<p class="note">${p.note}</p>` : `<p class="note">Adjust the course plan to the student's subject. Humanities applicants swap in APs related to their course.</p>`}`;
+}
+
+function renderColleges() {
+  const s = cur(), groups = ["Ivy League", "Other US", "United Kingdom"];
+  const { R, warn } = recommendations(s);
+  const el = document.getElementById("colleges");
+  el.innerHTML = `
+    <div class="panel-head"><div><span class="kicker">Application plan · fall ${s.gradYear} entry</span><h2>Colleges and application advice</h2></div>
+      <span class="small">${s.colleges.length} selected</span></div>
+    <p class="lead small">Tap the universities you are aiming for. The advice, dates and focus areas below change with your list.</p>
+    <div class="chip-groups">${groups.map(g => `<div class="chip-group"><b>${g}</b><div class="chips">${COLLEGES.filter(c => c.group === g).map(c =>
+      `<button type="button" class="chip" data-college="${c.id}" aria-pressed="${s.colleges.includes(c.id)}">${c.name}</button>`).join("")}</div></div>`).join("")}</div>
+    ${warn.map(w => `<div class="alert">${w}</div>`).join("")}
+    ${s.colleges.length ? `<div class="recs">${R.map(r => `<div class="rec"><h3>${sysTag(r.sys)}${r.h}</h3><span class="when">${r.when}</span>
+        ${r.list && r.list.length ? `<ul>${r.list.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${r.p ? `<p>${r.p}</p>` : ""}</div>`).join("")}</div>`
+      : `<div class="empty">Choose at least one university to see application advice. Until then, the key dates and focus areas cover both the US and UK routes.</div>`}
+    <p class="note">Policies listed as of December 2026. Requirements change each year; always check the course or admissions page for your entry year.</p>`;
+}
+
+function renderDates() {
+  const s = cur(), all = milestones(s);
+  const syStart = D(SY_END - 1, 8, 1);
+  const list = all.filter(m => m.date >= syStart);
+  const nextIdx = list.findIndex(m => m.date >= TODAY);
+  const S = systems(s);
+  const appDate = S.uk || S.none ? D(s.gradYear - 1, 10, 15) : D(s.gradYear - 1, 11, 1);
+  const testDate = D(s.gradYear - 1, 3, 15);
+  // group by school year
+  const groups = {};
+  list.forEach((m, i) => { const sy = m.date.getMonth() >= 7 ? m.date.getFullYear() + 1 : m.date.getFullYear(); (groups[sy] ||= []).push({ ...m, i }); });
+  const keys = Object.keys(groups).map(Number).sort();
+  document.getElementById("dates").innerHTML = `
+    <div class="panel-head"><div><span class="kicker">Class of ${s.gradYear}</span><h2>Key dates</h2></div><span class="small">${S.none ? "US and UK routes" : [S.us && "US", S.uk && "UK"].filter(Boolean).join(" + ") + " route"}</span></div>
+    <div class="countdown">
+      <div><strong>${monthsUntil(appDate)}</strong><span>months until the first application deadline (${appDate.getDate()} ${MON[appDate.getMonth()]} ${appDate.getFullYear()})</span></div>
+      <div><strong>${monthsUntil(testDate)}</strong><span>months until SAT/ACT season (spring ${s.gradYear - 1})</span></div>
+      <div><strong>${s.grade <= 8 ? monthsUntil(D(s.gradYear - 4, 8, 15)) : "Now"}</strong><span>${s.grade <= 8 ? "months until the transcript starts (Grade 9)" : "the transcript is open: every grade counts"}</span></div>
+    </div>
+    <div class="years">${keys.map((sy, n) => {
+      const g = 12 - (s.gradYear - sy);
+      return `<details${n < 2 ? " open" : ""}><summary>${g >= 5 ? "Grade " + g : "Before Grade 5"}<span>School year ${sy - 1}–${String(sy).slice(2)}</span></summary>
+        <ul class="tl">${groups[sy].map(m => `<li class="${m.i < nextIdx || nextIdx === -1 ? "past" : m.i === nextIdx ? "next" : ""}"><span class="d">${fmt(m)}</span><span>${m.sys !== "all" ? sysTag(m.sys) : ""}${esc(m.t)}</span></li>`).join("")}</ul></details>`;
+    }).join("")}</div>
+    <p class="note">Dates are typical for each cycle. Confirm exact deadlines on each university's site.</p>`;
 }
 
 function renderAreas() {
   const s = cur();
-  document.getElementById("areas").innerHTML = AREAS.map(a => {
+  document.getElementById("areas").innerHTML = AREAS.map((a, ai) => {
     const r = areaScore(s, a);
-    const items = a.items.map(([name, idea], i) => {
+    const items = a.items.map(([name, idea, when], i) => {
       const key = k(a.id, i), lv = s.levels[key] || 0, n = s.notes[key] || {};
-      const hidden = a.id === "app" && ((s.path === "us" && i === 2) || (s.path === "uk" && i === 0));
+      const hidden = !itemApplies(s, a.items[i]);
+      const now = when && s.grade >= when[0] && s.grade <= when[1];
       return `<li class="item"${hidden ? " hidden" : ""}>
-        <div class="item-name">${esc(name)}</div>
+        <div class="item-name">${esc(name)}${now && when[1] - when[0] < 7 ? '<span class="tag-now">Now</span>' : ""}</div>
         <div class="levels" role="group" aria-label="Level for ${esc(name)}">
           ${LEVELS.map((L, j) => `<button type="button" data-key="${key}" data-l="${j}" aria-pressed="${lv === j}" title="${j} · ${L}: ${LEVEL_HINT[j]}">${j}</button>`).join("")}
         </div>
@@ -392,7 +723,7 @@ function renderAreas() {
       </li>`;
     }).join("");
     return `<section class="area" id="area-${a.id}">
-      <div class="area-head"><h2>${AREAS.indexOf(a) + 1}. ${a.name}</h2>
+      <div class="area-head"><h2>${ai + 1}. ${a.name}</h2>
         <span class="meta">${a.id === s.spike ? '<span class="spike-tag">Our spike</span>' : ""}<span>${r.sum}/${r.max} pts · ${r.pct}%</span></span></div>
       <p class="blurb">${a.blurb}</p>
       <ul class="items">${items}</ul>
@@ -402,56 +733,57 @@ function renderAreas() {
 
 function renderSummary() {
   const s = cur(), ov = overall(s), [lo, hi] = TARGETS[s.grade];
-  const arc = document.getElementById("ringArc"), C = 2 * Math.PI * 46;
-  arc.setAttribute("stroke-dasharray", `${C * ov / 100} ${C}`);
+  const C = 2 * Math.PI * 46;
+  document.getElementById("ringArc").setAttribute("stroke-dasharray", `${C * ov / 100} ${C}`);
   document.getElementById("ringText").textContent = ov + "%";
   const pill = document.getElementById("statusPill");
   let cls, label, text;
-  if (ov > hi) { cls = "ahead"; label = "Ahead of plan"; text = `Above the grade ${s.grade} target of ${lo}–${hi}%. Keep going deep in the spike.`; }
-  else if (ov >= lo) { cls = "on"; label = "On track"; text = `Inside the grade ${s.grade} target of ${lo}–${hi}%.`; }
-  else { cls = "behind"; label = "Room to grow"; text = `Grade ${s.grade} target is ${lo}–${hi}%. The steps below close the gap.`; }
+  if (ov > hi) { cls = "ahead"; label = "Ahead of plan"; text = `Above the Grade ${s.grade} target of ${lo}–${hi}%. Keep going deep in the spike.`; }
+  else if (ov >= lo) { cls = "on"; label = "On track"; text = `Inside the Grade ${s.grade} target of ${lo}–${hi}%.`; }
+  else { cls = "behind"; label = "Room to grow"; text = `The Grade ${s.grade} target is ${lo}–${hi}%. The steps below close the gap.`; }
   pill.className = "pill " + cls; pill.textContent = label;
-  document.getElementById("statusText").textContent = text + ` This year, focus on ${GRADE_FOCUS[s.grade]}.`;
-  const spikeArea = AREAS.find(a => a.id === s.spike);
-  const top = Math.max(...spikeArea.items.map((_, i) => s.levels[k(spikeArea.id, i)] || 0));
-  document.getElementById("spikeText").textContent = top >= 4 ? `Spike achieved in ${spikeArea.name}.` : `Spike: ${spikeArea.name}. Best level so far: ${LEVELS[top]}.`;
+  document.getElementById("statusText").textContent = text;
+  const sp = AREAS.find(a => a.id === s.spike);
+  const top = Math.max(...sp.items.map((_, i) => s.levels[k(sp.id, i)] || 0));
+  document.getElementById("spikeText").textContent = top >= 4 ? `Spike achieved in ${sp.name}.` : `Spike: ${sp.name}. Best level so far: ${LEVELS[top]}.`;
 
   document.getElementById("bars").innerHTML = AREAS.map(a => {
     const r = areaScore(s, a);
-    return `<div class="bar-row"><a href="#area-${a.id}" data-jump="${a.id}">${a.name}</a><span class="pct">${r.pct}%</span>
+    return `<div class="bar-row"><a href="#area-${a.id}" data-jump="area-${a.id}">${a.name}</a><span class="pct">${r.pct}%</span>
       <div class="track${a.id === s.spike ? " spike" : ""}"><span class="band" style="left:${lo}%;width:${hi - lo}%"></span><i style="width:${r.pct}%"></i></div></div>`;
   }).join("");
 
-  // Next steps: favour the spike area, areas under target, and the application record from grade 10 on.
+  // Next steps: items that matter at this grade, favouring the spike, areas under target, and the application record late in high school.
   const cands = [];
   AREAS.forEach(a => {
     const r = areaScore(s, a);
-    a.items.forEach(([name, idea], i) => {
-      if (a.id === "app" && ((s.path === "us" && i === 2) || (s.path === "uk" && i === 0))) return;
-      if (a.id === "app" && s.grade < 9 && i !== 3) return;
+    a.items.forEach((it, i) => {
+      const [name, idea, when] = it;
+      if (!itemApplies(s, it)) return;
       const lv = s.levels[k(a.id, i)] || 0; if (lv >= 4) return;
-      let p = 0;
-      if (a.id === s.spike) p += lv >= 2 ? 4 : 3;
-      if (r.pct < lo) p += 2;
-      if (a.id === "app" && s.grade >= 10) p += 2.5;
-      if (a.id === "acad") p += 1;
+      const inWindow = s.grade >= when[0] && s.grade <= when[1];
+      if (!inWindow && s.grade < when[0]) return;
+      let p = inWindow ? 2 : 0.5;
+      if (when[1] - when[0] <= 3 && inWindow) p += 1.5;
+      if (a.id === s.spike) p += lv >= 2 ? 3 : 2.5;
+      if (r.pct < lo) p += 1.5;
+      if (a.id === "app" && s.grade >= 10) p += 1.5;
       p += (3 - Math.min(lv, 3)) * 0.4;
       cands.push({ a, name, idea, lv, p });
     });
   });
   cands.sort((x, y) => y.p - x.p);
   const picked = [], used = new Set();
-  for (const c of cands) { if (picked.length < 3 && !used.has(c.a.id)) { picked.push(c); used.add(c.a.id); } }
-  for (const c of cands) { if (picked.length < 3 && !picked.includes(c)) picked.push(c); }
-  document.getElementById("steps").innerHTML = picked.map(c =>
-    `<li><b>${esc(c.name)}: ${LEVELS[c.lv]} → ${LEVELS[c.lv + 1]}</b>${esc(c.idea)}</li>`).join("");
+  for (const c of cands) if (picked.length < 3 && !used.has(c.a.id)) { picked.push(c); used.add(c.a.id); }
+  for (const c of cands) if (picked.length < 3 && !picked.includes(c)) picked.push(c);
+  document.getElementById("steps").innerHTML = picked.map(c => `<li><b>${esc(c.name)}: ${LEVELS[c.lv]} → ${LEVELS[c.lv + 1]}</b>${esc(c.idea)}</li>`).join("");
 }
 
 function renderHistory() {
   const s = cur(), h = s.history.slice().sort((a, b) => a.date.localeCompare(b.date));
   const el = document.getElementById("historyChart");
   if (!h.length) { el.innerHTML = '<p class="small">No term reviews yet. Press “Save term review” each September, January and May to record progress.</p>'; document.getElementById("histList").innerHTML = ""; return; }
-  const W = 300, H = 150, L = 30, R = 12, T = 10, B = 26;
+  const W = 300, H = 150, L = 30, R = 12, T = 14, B = 26;
   const x = i => h.length === 1 ? (L + W - R) / 2 : L + i * (W - L - R) / (h.length - 1);
   const y = v => T + (100 - v) * (H - T - B) / 100;
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Overall readiness at each term review">`;
@@ -470,9 +802,10 @@ function renderHistory() {
     `<li><span>${p.date} · Grade ${p.grade}</span><span><strong>${p.overall}%</strong> <button type="button" data-del="${p.date}" aria-label="Remove review ${p.date}">remove</button></span></li>`).join("");
 }
 
-function renderAll() { renderProfile(); renderAreas(); renderSummary(); renderHistory(); }
-function refresh() { persist(); renderSummary(); renderHistory(); }
+function renderAll() { renderProfile(); renderPlan(); renderColleges(); renderDates(); renderAreas(); renderSummary(); renderHistory(); }
+function renderTailored() { persist(); renderPlan(); renderColleges(); renderDates(); renderAreas(); renderSummary(); renderHistory(); }
 
+/* ───────────── Events ───────────── */
 document.getElementById("areas").addEventListener("click", e => {
   const b = e.target.closest("button[data-key]"); if (!b) return;
   const s = cur(), key = b.dataset.key, l = +b.dataset.l;
@@ -481,56 +814,71 @@ document.getElementById("areas").addEventListener("click", e => {
   b.parentElement.nextElementSibling.textContent = LEVELS[l];
   const a = AREAS.find(a => key.startsWith(a.id + "-")), r = areaScore(s, a);
   b.closest(".area").querySelector(".meta span:last-child").textContent = `${r.sum}/${r.max} pts · ${r.pct}%`;
-  refresh();
+  persist(); renderSummary();
 });
 document.getElementById("areas").addEventListener("input", e => {
   const t = e.target; if (!t.dataset.f) return;
-  const s = cur(); (s.notes[t.dataset.key] ||= {})[t.dataset.f] = t.value; persist();
+  (cur().notes[t.dataset.key] ||= {})[t.dataset.f] = t.value; persist();
 });
-document.getElementById("pName").addEventListener("input", e => { cur().name = e.target.value; persist(); const o = document.querySelector(`#studentPick option[value="${cur().id}"]`); if (o) o.textContent = e.target.value || "Unnamed child"; });
-document.getElementById("pGrade").addEventListener("change", e => { cur().grade = +e.target.value; refresh(); });
-document.getElementById("pPath").addEventListener("change", e => { cur().path = e.target.value; persist(); renderAreas(); renderSummary(); });
+document.getElementById("colleges").addEventListener("click", e => {
+  const b = e.target.closest("button[data-college]"); if (!b) return;
+  const s = cur(), id = b.dataset.college;
+  s.colleges = s.colleges.includes(id) ? s.colleges.filter(x => x !== id) : s.colleges.concat(id);
+  renderTailored();
+  document.querySelector(`#colleges button[data-college="${id}"]`)?.focus();
+});
+document.getElementById("pName").addEventListener("input", e => {
+  cur().name = e.target.value; persist();
+  const o = document.querySelector(`#studentPick option[value="${cur().id}"]`); if (o) o.textContent = e.target.value || "Unnamed child";
+});
+document.getElementById("pGrade").addEventListener("change", e => {
+  const s = cur(); s.grade = +e.target.value; s.gradYear = gradYearFor(s.grade);
+  document.getElementById("pGrad").value = s.gradYear; renderTailored();
+});
+document.getElementById("pGrad").addEventListener("change", e => {
+  const s = cur(); s.gradYear = +e.target.value; s.grade = gradeFor(s.gradYear);
+  document.getElementById("pGrade").value = s.grade; renderTailored();
+});
+document.getElementById("pSubject").addEventListener("change", e => { cur().subject = e.target.value.trim(); renderTailored(); });
 document.getElementById("pSpike").addEventListener("change", e => { cur().spike = e.target.value; persist(); renderAreas(); renderSummary(); });
-document.getElementById("pDream").addEventListener("input", e => { cur().dream = e.target.value; persist(); });
 document.getElementById("studentPick").addEventListener("change", e => { state.active = e.target.value; persist(); renderAll(); });
 document.getElementById("addStudent").addEventListener("click", () => {
   const s = blankStudent("New child"); state.students.push(s); state.active = s.id; persist(); renderAll();
   document.getElementById("pName").select(); toast("Added a new child. Type their name above.");
 });
 document.getElementById("startFresh").addEventListener("click", () => {
-  const ex = cur(); const s = blankStudent("");
+  const ex = cur(), s = blankStudent("");
   state.students = state.students.filter(x => x.id !== ex.id).concat(s); state.active = s.id; persist(); renderAll();
-  document.getElementById("pName").focus(); toast("Fresh tracker ready. Enter your child's name.");
+  document.getElementById("pName").focus(); toast("Fresh tracker ready. Enter your child's name, grade and colleges.");
 });
 document.getElementById("saveTerm").addEventListener("click", () => {
   const s = cur(), date = new Date().toISOString().slice(0, 10), areas = {};
   AREAS.forEach(a => areas[a.id] = areaScore(s, a).pct);
   s.history = s.history.filter(h => h.date !== date).concat({ date, grade: s.grade, overall: overall(s), areas });
-  refresh(); toast(`Term review saved: ${overall(s)}% on ${date}.`);
+  persist(); renderHistory(); toast(`Term review saved: ${overall(s)}% on ${date}.`);
 });
 document.getElementById("histList").addEventListener("click", e => {
   const b = e.target.closest("button[data-del]"); if (!b) return;
-  if (b.dataset.armed) { cur().history = cur().history.filter(h => h.date !== b.dataset.del); refresh(); toast("Review removed."); }
+  if (b.dataset.armed) { cur().history = cur().history.filter(h => h.date !== b.dataset.del); persist(); renderHistory(); toast("Review removed."); }
   else { b.dataset.armed = "1"; b.textContent = "confirm remove"; }
 });
-document.querySelector(".bars, #bars").addEventListener("click", e => {
+document.addEventListener("click", e => {
   const a = e.target.closest("a[data-jump]"); if (!a) return; e.preventDefault();
-  document.getElementById("area-" + a.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 
 const bp = document.getElementById("backupPanel"), bt = document.getElementById("backupText"), bm = document.getElementById("backupMsg");
 document.getElementById("backupBtn").addEventListener("click", () => { bp.hidden = !bp.hidden; bt.value = JSON.stringify(state); bm.textContent = ""; });
 document.getElementById("copyBackup").addEventListener("click", () => {
   bt.value = JSON.stringify(state);
-  const done = () => bm.textContent = "Copied. Paste it into an email or note to keep it safe.";
-  try { navigator.clipboard.writeText(bt.value).then(done, () => { bt.select(); bm.textContent = "Code selected. Press Ctrl+C (or Cmd+C) to copy."; }); }
-  catch (e) { bt.select(); bm.textContent = "Code selected. Press Ctrl+C (or Cmd+C) to copy."; }
+  const fallback = () => { bt.select(); bm.textContent = "Code selected. Press Ctrl+C (or Cmd+C) to copy."; };
+  try { navigator.clipboard.writeText(bt.value).then(() => bm.textContent = "Copied. Paste it into an email or note to keep it safe.", fallback); } catch (e) { fallback(); }
 });
 function restore(text) {
   try {
     const d = JSON.parse(text);
     if (!d || !Array.isArray(d.students) || !d.students.length) throw new Error();
-    state = d; if (!state.students.some(s => s.id === state.active)) state.active = state.students[0].id;
+    state = migrate(d); if (!state.students.some(s => s.id === state.active)) state.active = state.students[0].id;
     persist(); renderAll(); bm.textContent = "Restored."; toast("Tracker restored from backup.");
   } catch (e) { bm.textContent = "That code isn't a valid tracker backup. Copy the whole code and try again."; }
 }
