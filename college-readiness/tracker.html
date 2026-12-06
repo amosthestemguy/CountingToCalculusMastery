@@ -425,22 +425,77 @@ const COURSES = { // sample STEM course plan
 };
 
 /* ───────────── Colleges ───────────── */
-// early: type of early round. testFrom: first fall entry year SAT/ACT is required (per the LIFE guide, December 2026).
+// Facts checked on official admissions pages, December 2026 (fall 2027 entry; fall 2028 where published).
+// early: [type, deadline]. test: k = req | opt | blind | custom; from = first fall entry year it becomes required; tbd = policy unannounced from that year.
+const EARLY_NAME = {
+  ED: "Early Decision (binding)", ED2: "Early Decision II (binding)", EA: "Early Action (non-binding)",
+  REA: "Restrictive Early Action", SCEA: "Single-Choice Early Action", REAED: "Restrictive Early Action (no binding ED elsewhere)"
+};
 const COLLEGES = [
-  { id: "harvard", name: "Harvard", sys: "us", group: "Ivy League", early: "REA", testFrom: 2025 },
-  { id: "yale", name: "Yale", sys: "us", group: "Ivy League", early: "SCEA", testFrom: 2025, testNote: "Yale's test-flexible policy also accepts AP or IB scores in place of the SAT/ACT." },
-  { id: "princeton", name: "Princeton", sys: "us", group: "Ivy League", early: "SCEA", testFrom: 2028 },
-  { id: "columbia", name: "Columbia", sys: "us", group: "Ivy League", early: "ED", testFrom: 2028 },
-  { id: "penn", name: "Penn", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
-  { id: "brown", name: "Brown", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
-  { id: "dartmouth", name: "Dartmouth", sys: "us", group: "Ivy League", early: "ED", testFrom: 2025 },
-  { id: "cornell", name: "Cornell", sys: "us", group: "Ivy League", early: "ED", testFrom: 2026 },
-  { id: "mit", name: "MIT", sys: "us", group: "Other US", early: "EA", testFrom: 2024, platform: "MIT's own application portal (not the Common App)" },
-  { id: "stanford", name: "Stanford", sys: "us", group: "Other US", early: "REA", testFrom: 2026 },
-  { id: "oxford", name: "Oxford", sys: "uk", group: "United Kingdom" },
-  { id: "cambridge", name: "Cambridge", sys: "uk", group: "United Kingdom" }
+  { id: "harvard", name: "Harvard", sys: "us", group: "Ivy League", early: [["REA", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+  { id: "yale", name: "Yale", sys: "us", group: "Ivy League", early: [["SCEA", "Nov 1"]], rd: "early Jan", test: { k: "req" }, note: "Yale's test-flexible policy also accepts AP or IB scores in place of the SAT/ACT." },
+  { id: "princeton", name: "Princeton", sys: "us", group: "Ivy League", early: [["SCEA", "Nov 1"]], rd: "early Jan", test: { k: "req", from: 2028 } },
+  { id: "columbia", name: "Columbia", sys: "us", group: "Ivy League", early: [["ED", "Nov 1"]], rd: "early Jan", test: { k: "req", from: 2028 } },
+  { id: "penn", name: "Penn", sys: "us", group: "Ivy League", early: [["ED", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+  { id: "brown", name: "Brown", sys: "us", group: "Ivy League", early: [["ED", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+  { id: "dartmouth", name: "Dartmouth", sys: "us", group: "Ivy League", early: [["ED", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+  { id: "cornell", name: "Cornell", sys: "us", group: "Ivy League", early: [["ED", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+
+  { id: "mit", name: "MIT", sys: "us", group: "Top private", early: [["EA", "Nov 1"]], rd: "early Jan", test: { k: "req" }, platform: "MIT's own application portal (not the Common App)", note: "Short-answer essays; interview with an Educational Counselor." },
+  { id: "stanford", name: "Stanford", sys: "us", group: "Top private", early: [["REA", "Nov 1"]], rd: "early Jan", test: { k: "req" } },
+  { id: "caltech", name: "Caltech", sys: "us", group: "Top private", early: [["REA", "Nov 1"]], rd: "Jan 4", test: { k: "req" }, note: "Requires four years of maths including calculus, plus a year each of physics and chemistry. An early-round denial is final for the year." },
+  { id: "duke", name: "Duke", sys: "us", group: "Top private", early: [["ED", "Nov 2"]], rd: "Jan 4", test: { k: "opt", tbd: 2028 }, note: "Alumni interviews are offered but cannot be requested." },
+  { id: "uchicago", name: "UChicago", sys: "us", group: "Top private", platform: "Common App or Coalition", early: [["EA", "Nov 2"], ["ED", "Nov 2"], ["ED2", "Jan 4"]], rd: "Jan 4", test: { k: "opt" }, note: "Four application plans; scores are used only if they help (\"No Harm\" policy)." },
+  { id: "jhu", name: "Johns Hopkins", sys: "us", group: "Top private", platform: "Common App or Coalition", early: [["ED", "Nov 1"], ["ED2", "Jan 2"]], rd: "Jan 2", test: { k: "req" }, note: "Its 2 January deadline is earlier than most peers." },
+  { id: "northwestern", name: "Northwestern", sys: "us", group: "Top private", platform: "Common App or Coalition", early: [["ED", "Nov 1"]], rd: "Jan 4", test: { k: "opt" } },
+  { id: "rice", name: "Rice", sys: "us", group: "Top private", early: [["ED", "Nov 1"], ["ED2", "Jan 4"]], rd: "Jan 4", test: { k: "opt" }, note: "Testing is optional but recommended. Architecture needs a portfolio; music needs an audition." },
+  { id: "vanderbilt", name: "Vanderbilt", sys: "us", group: "Top private", platform: "Common App or Coalition", early: [["ED", "Nov 1"], ["ED2", "Jan 1"]], rd: "Jan 1", test: { k: "req", from: 2029 }, note: "Regular decision is due 1 January, earlier than most." },
+  { id: "cmu", name: "Carnegie Mellon", sys: "us", group: "Top private", early: [["ED", "Nov 2"]], rd: "Jan 4", test: { k: "custom", txt: "depends on the college: SAT/ACT required for Computer Science; test-flexible (AP, IB or A-level accepted) for Engineering, Science, Humanities and Business; optional for Fine Arts" }, note: "Drama and Music apply by 1 December and have no Early Decision." },
+  { id: "georgetown", name: "Georgetown", sys: "us", group: "Top private", platform: "Georgetown Application or Common App", early: [["REAED", "Nov 1"]], rd: "Jan 1", test: { k: "req" }, note: "The alumni interview is required once assigned, and the Georgetown supplement is required." },
+  { id: "notredame", name: "Notre Dame", sys: "us", group: "Top private", platform: "Common App or Coalition, plus the Notre Dame Writing Supplement", early: [["REAED", "Nov 1"]], rd: "Jan 4", test: { k: "req", from: 2028 } },
+
+  { id: "berkeley", name: "UC Berkeley", sys: "us", group: "Top public", pub: true, platform: "UC Application (one application covers every UC campus)", early: [], rd: "Nov 30", test: { k: "blind" }, note: "The filing period opens 1 October." },
+  { id: "ucla", name: "UCLA", sys: "us", group: "Top public", pub: true, platform: "UC Application (one application covers every UC campus)", early: [], rd: "Nov 30", test: { k: "blind" }, note: "Some arts, nursing and film majors need a supplemental application." },
+  { id: "gatech", name: "Georgia Tech", sys: "us", group: "Top public", pub: true, early: [["EA", "Nov 2"]], rd: "Jan 6", test: { k: "req" }, note: "Georgia residents apply early by 15 October. Only early applicants are considered for scholarships such as Stamps." },
+  { id: "umich", name: "Michigan", sys: "us", group: "Top public", pub: true, early: [["ED", "Nov 1"], ["EA", "Nov 1"]], rd: "Feb 1", test: { k: "opt" }, note: "Choose binding ED or non-binding EA; Music, Theatre & Dance cannot use ED." },
+  { id: "uva", name: "UVA", sys: "us", group: "Top public", pub: true, early: [["ED", "Nov 1"], ["EA", "Nov 1"]], rd: "Jan 5", test: { k: "opt", tbd: 2028 }, note: "You apply to a specific school, such as Engineering or Arts & Sciences." },
+
+  { id: "oxford", name: "Oxford", sys: "uk", group: "United Kingdom", oxbridge: true,
+    req: "Typically AP 5s in three or four subjects, often with a high SAT or ACT. Oxford does not superscore: the SAT total must come from one sitting.",
+    tests: "An admissions test for many courses.", interview: "Academic interview in December for shortlisted students; written work for some courses." },
+  { id: "cambridge", name: "Cambridge", sys: "uk", group: "United Kingdom", oxbridge: true, extra: "then the My Cambridge Application shortly after",
+    req: "At least five AP exams at score 5 related to the course, plus a high SAT or ACT. All test sittings are disclosed.",
+    tests: "ESAT or TMUA for some courses.", interview: "Academic interview in December for shortlisted students." },
+  { id: "imperial", name: "Imperial", sys: "uk", group: "United Kingdom",
+    req: "AP 5,5,5,4,4, or AP 5,5,4 plus diploma and SAT 1460 / ACT 31. Maths and Electrical Engineering: AP 5,5,5 including Calculus BC, plus SAT 1480 / ACT 33.",
+    tests: "ESAT (engineering, physics, life sciences), TMUA (maths, computing, economics), UCAT (medicine). Sittings in October or January.", interview: "Many departments interview, through March." },
+  { id: "lse", name: "LSE", sys: "uk", group: "United Kingdom",
+    req: "Top programmes: five AP 5s plus GPA 3.7, or GPA 3.7 plus SAT 1450 / ACT 32. Maths-based programmes need a 5 in AP Calculus BC. A diploma alone is not enough.",
+    tests: "TMUA required for Economics and Econometrics; recommended for several others.", interview: "No interviews." },
+  { id: "ucl", name: "UCL", sys: "uk", group: "United Kingdom",
+    req: "Usually 3–5 AP exams from the last three years of high school, or 2 APs plus a high SAT/ACT and the diploma. Calculus BC for maths-based programmes.",
+    tests: "LNAT for Law (sit by 31 December), TMUA for Economics, ESAT for some engineering, UCAT for Medicine.", interview: "Medicine and some departments." },
+  { id: "standrews", name: "St Andrews", sys: "uk", group: "United Kingdom", platform: "UCAS, Common App or direct application (choose one route; Medicine through UCAS)",
+    req: "Three AP subjects at 4 or above (5s for Maths, Physics and Computer Science). SAT 1320 / ACT 28 if submitted; testing optional for fall 2027 and 2028 entry.",
+    tests: "UCAT for Medicine.", interview: "Medicine interviews top UCAT scorers." },
+  { id: "edinburgh", name: "Edinburgh", sys: "uk", group: "United Kingdom",
+    req: "Three AP exams at 4 or above, or two AP 4s plus SAT 1290 / ACT 27. Medicine: three AP 5s including Chemistry.",
+    tests: "UCAT for Medicine; portfolio for art and design.", interview: "" }
 ];
-const EARLY_NAME = { REA: "Restrictive Early Action", SCEA: "Single-Choice Early Action", ED: "Early Decision (binding)", EA: "Early Action (non-binding)" };
+const GROUPS = ["Ivy League", "Top private", "Top public", "United Kingdom"];
+const MI = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Sep: 9, Oct: 10, Nov: 11, Dec: 12 };
+// "Nov 1" in the application cycle for graduating year G → a Date (autumn dates fall in G-1).
+function cycleDate(str, G) { const [m, d] = str.split(" "); const mm = MI[m]; return mm ? D(mm >= 8 ? G - 1 : G, mm, +d) : null; }
+const isMedical = s => /medic|dentist|veterin|vet\b/i.test(s.subject || "");
+const ucasJan = G => G === 2027 ? "13 Jan 2027" : `mid-Jan ${G}`;
+function testText(c, G) {
+  const t = c.test;
+  if (t.k === "blind") return `does not use SAT/ACT scores at all (test-free)`;
+  if (t.k === "custom") return t.txt;
+  if (t.k === "req") return t.from && G < t.from ? `test-optional for fall ${G} entry; SAT or ACT required from fall ${t.from}. Submit a strong score anyway` : `SAT or ACT required for fall ${G} entry`;
+  if (t.tbd && G >= t.tbd) return `test-optional for fall 2027; policy for fall ${G} not yet announced, so prepare a strong score`;
+  return `test-optional for fall ${G} entry; a strong score still helps`;
+}
 
 /* ───────────── State ───────────── */
 const KEY = "life-readiness-tracker-v1";
@@ -520,8 +575,7 @@ function fmt(m) { return m.label || (m.day ? `${m.date.getDate()} ${MON[m.date.g
 function milestones(s) {
   const G = s.gradYear, S = systems(s), c = chosen(s);
   const us = c.filter(x => x.sys === "us"), uk = c.filter(x => x.sys === "uk");
-  const earlyNames = us.map(x => `${x.name} (${x.early})`).join(", ");
-  const ukName = uk.length === 1 ? uk[0].name : "Oxford or Cambridge";
+  const ox = uk.filter(x => x.oxbridge), med = isMedical(s);
   const m = [
     { g: 8, date: D(G - 4, 4), t: "Map the four-year high school course plan with the most demanding options", sys: "all" },
     { g: 8, date: D(G - 4, 6), t: "Algebra 1 complete, so Calculus BC fits by Grade 11", sys: "all" },
@@ -535,90 +589,125 @@ function milestones(s) {
     { g: 11, date: D(G - 1, 1, 15), label: `Jan–Mar ${G - 1}`, t: "Apply for the summer before Grade 12: research or a selective programme", sys: "all" },
     { g: 11, date: D(G - 1, 3, 15), label: `Mar–Jun ${G - 1}`, t: "SAT or ACT: aim for a top score in one sitting", sys: "all" },
     { g: 11, date: D(G - 1, 4), t: "Ask two teachers for recommendations", sys: "all" },
-    { g: 11, date: D(G - 1, 5), t: S.uk ? "AP exams (3–5); 5s now count toward Oxbridge offers" : "AP exams (3–5) in your strongest and intended subjects", sys: "all" },
-    { g: 11, date: D(G - 1, 6), t: "Final college list" + (S.uk || S.none ? "; choose Oxford OR Cambridge and the exact course" : ""), sys: "all" },
+    { g: 11, date: D(G - 1, 5), t: S.uk ? "AP exams (3–5); UK offers are built on AP 5s" : "AP exams (3–5) in your strongest and intended subjects", sys: "all" },
+    { g: 11, date: D(G - 1, 6), t: "Final college list" + (ox.length || S.none ? "; choose Oxford OR Cambridge and the exact course" : S.uk ? "; choose up to five UK courses" : ""), sys: "all" },
     { g: 11, date: D(G - 1, 7), label: `Summer ${G - 1}`, t: "Draft essays" + (S.uk || S.none ? ", the UCAS personal statement and admissions-test prep" : "") + " before Grade 12", sys: "all" },
     { g: 12, date: D(G - 1, 8, 1), day: true, t: "Common App opens" + (us.some(x => x.id === "mit") ? " (MIT's portal opens in summer too)" : ""), sys: "us" },
     { g: 12, date: D(G - 1, 9, 20), label: `Late Sep ${G - 1}`, t: "Register for the UK admissions test, if your course needs one", sys: "uk" },
     { g: 12, date: D(G - 1, 10, 1), label: `Oct ${G - 1}`, t: "FAFSA and CSS Profile: file early in the autumn", sys: "us" },
-    { g: 12, date: D(G - 1, 10, 15), day: true, t: `UCAS deadline for ${ukName}, 6 pm UK time`, sys: "uk" },
-    { g: 12, date: D(G - 1, 10, 16), label: `Mid-Oct ${G - 1}`, t: "UK admissions tests (e.g. ESAT, TMUA for some Cambridge courses)", sys: "uk" },
-    { g: 12, date: D(G - 1, 11, 1), day: true, t: "Early deadlines" + (earlyNames ? ": " + earlyNames : " (Early Decision / Early Action)"), sys: "us" },
-    { g: 12, date: D(G - 1, 11, 2), label: `Early Nov ${G - 1}`, t: "Written work due for some Oxbridge courses", sys: "uk" },
-    { g: 12, date: D(G - 1, 12, 1), label: `Dec ${G - 1}`, t: "Oxbridge shortlisting and academic interviews", sys: "uk" },
+    { g: 12, date: D(G - 1, 10, 16), label: `Mid-Oct ${G - 1}`, t: "UK admissions tests, first sitting (e.g. ESAT, TMUA)", sys: "uk" },
+    { g: 12, date: D(G - 1, 12, 1), label: `Dec ${G - 1}`, t: ox.length || S.none ? "Oxbridge shortlisting and academic interviews" : "UK interviews begin for courses that interview", sys: "uk" },
     { g: 12, date: D(G - 1, 12, 15), label: `Mid-Dec ${G - 1}`, t: "Early round decisions released", sys: "us" },
-    { g: 12, date: D(G, 1, 1), label: `Early Jan ${G}`, t: "Regular decision deadlines (check each college's exact date)", sys: "us" },
-    { g: 12, date: D(G, 1, 15), label: `Mid-Jan ${G}`, t: "Oxbridge decisions", sys: "uk" },
     { g: 12, date: D(G, 2), t: "Mid-year school report sent to US colleges: keep grades up", sys: "us" },
     { g: 12, date: D(G, 3, 25), label: `Late Mar ${G}`, t: "Regular decisions released", sys: "us" },
     { g: 12, date: D(G, 5, 1), day: true, t: "Choose your university (reply deadline)", sys: "us" },
-    { g: 12, date: D(G, 5, 5), label: `May ${G}`, t: "Final AP exams complete the Oxbridge offer conditions", sys: "uk" }
+    { g: 12, date: D(G, 5, 5), label: `May ${G}`, t: "Final AP exams complete UK offer conditions", sys: "uk" }
   ];
+  // UCAS deadlines
+  const octUK = S.none ? ["Oxford or Cambridge"] : uk.filter(x => x.oxbridge || med).map(x => x.name);
+  const janUK = S.none ? [] : uk.filter(x => !x.oxbridge && !med).map(x => x.name);
+  if (octUK.length) m.push({ g: 12, date: D(G - 1, 10, 15), day: true, t: `UCAS deadline, 6 pm UK time: ${octUK.join(", ")}`, sys: "uk" });
+  if (janUK.length) m.push({ g: 12, date: D(G, 1, 13), label: ucasJan(G), t: `UCAS equal-consideration deadline, 6 pm UK time: ${janUK.join(", ")}`, sys: "uk" });
+  if (uk.some(x => x.id === "imperial")) m.push({ g: 12, date: D(G, 1, 5), label: `Early Jan ${G}`, t: "Second ESAT/TMUA sitting (Imperial accepts October or January)", sys: "uk" });
+  if (uk.some(x => x.id === "ucl")) m.push({ g: 12, date: D(G - 1, 12, 31), day: true, t: "LNAT deadline for UCL Law, if applying", sys: "uk" });
+  // US deadlines, grouped by date
+  if (us.length) {
+    const byDate = {};
+    us.forEach(x => {
+      x.early.forEach(([t, d]) => (byDate[d] ||= []).push(`${x.name} (${t === "REAED" ? "REA" : t})`));
+      if (x.rd !== "early Jan") (byDate[x.rd] ||= []).push(`${x.name} (${x.pub && !x.early.length ? "UC deadline" : "RD"})`);
+    });
+    Object.entries(byDate).forEach(([d, names]) => m.push({ g: 12, date: cycleDate(d, G), day: true, t: "Application deadline: " + names.join(", "), sys: "us" }));
+    const early = us.filter(x => x.rd === "early Jan").map(x => x.name);
+    if (early.length) m.push({ g: 12, date: D(G, 1, 1), label: `Early Jan ${G}`, t: `Regular decision deadlines: ${early.join(", ")} (check each exact date)`, sys: "us" });
+  } else {
+    m.push({ g: 12, date: D(G - 1, 11, 1), day: true, t: "Early Decision / Early Action deadlines at most colleges", sys: "us" });
+    m.push({ g: 12, date: D(G, 1, 1), label: `Early Jan ${G}`, t: "Regular decision deadlines (check each college's exact date)", sys: "us" });
+  }
+  if (ox.length || S.none) m.push({ g: 12, date: D(G, 1, 15), label: `Mid-Jan ${G}`, t: "Oxbridge decisions", sys: "uk" });
   return m.filter(x => x.sys === "all" || S.none || S[x.sys]).sort((a, b) => a.date - b.date);
 }
 function monthsUntil(date) { return Math.max(0, Math.round((date - TODAY) / (1000 * 60 * 60 * 24 * 30.44))); }
 
 /* ───────────── Application recommendations by chosen colleges ───────────── */
 function recommendations(s) {
-  const G = s.gradYear, c = chosen(s), S = systems(s);
+  const G = s.gradYear, c = chosen(s), S = systems(s), med = isMedical(s);
   const us = c.filter(x => x.sys === "us"), uk = c.filter(x => x.sys === "uk");
+  const ox = uk.filter(x => x.oxbridge);
+  const both = S.us && S.uk ? "all" : S.us ? "us" : "uk";
   const R = [], warn = [];
-  if (uk.length === 2) warn.push("You can apply to Oxford or Cambridge in the same year, not both. Keep the one whose course fits best and remove the other.");
-  const restrictive = us.filter(x => x.early === "REA" || x.early === "SCEA");
-  if (restrictive.length && us.some(x => x.early === "ED" || x.early === "EA") || restrictive.length > 1)
-    warn.push(`Only one early application is possible here: ${restrictive.map(x => x.name).join(" and ")} use${restrictive.length > 1 ? "" : "s"} a restrictive early plan, which rules out early applications to other private colleges. Choose your single early college by the end of Grade 11.`);
+  const has = (x, ...t) => x.early.some(e => t.includes(e[0]));
+
+  if (ox.length === 2) warn.push("You can apply to Oxford or Cambridge in the same year, not both. Keep the one whose course fits best and remove the other.");
+  if (uk.length > 5) warn.push(`UCAS allows five choices in total. You have ${uk.length} UK universities selected; trim the list to five.`);
+  const fullRestrict = us.filter(x => has(x, "REA", "SCEA"));
+  const edOnlyRestrict = us.filter(x => has(x, "REAED"));
+  const privEarly = us.filter(x => !x.pub && !fullRestrict.includes(x) && has(x, "ED", "EA"));
+  const edElsewhere = us.filter(x => has(x, "ED"));
+  if (fullRestrict.length > 1 || (fullRestrict.length && (privEarly.length || edOnlyRestrict.length)))
+    warn.push(`Plan for one early application among these: ${fullRestrict.map(x => x.name).join(", ")} use${fullRestrict.length > 1 ? "" : "s"} a restrictive early plan, which rules out early applications to other private colleges (public universities are usually allowed). Choose your single early college by the end of Grade 11.`);
+  else if (edOnlyRestrict.length && edElsewhere.length)
+    warn.push(`${edOnlyRestrict.map(x => x.name).join(" and ")} early action rules out binding Early Decision elsewhere, including ${edElsewhere.map(x => x.name).join(", ")}. Decide which early route matters more.`);
 
   // Platforms
-  const plat = [];
-  const ca = us.filter(x => !x.platform);
+  const plat = [], ca = us.filter(x => !x.platform);
   if (ca.length) plat.push(`<b>Common App</b> + college supplements: ${ca.map(x => x.name).join(", ")}`);
-  us.filter(x => x.platform).forEach(x => plat.push(`<b>${x.name}</b>: ${x.platform}`));
-  if (uk.length) plat.push(`<b>UCAS</b>: one course at ${uk.map(x => x.name).join(" or ")}${uk.some(x => x.id === "cambridge") ? ", then the My Cambridge Application shortly after" : ""}`);
-  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Where you apply", when: `Grade 12 · ${G - 1}`, list: plat });
+  const groupsByPlat = {};
+  us.filter(x => x.platform).forEach(x => (groupsByPlat[x.platform] ||= []).push(x.name));
+  Object.entries(groupsByPlat).forEach(([p, n]) => plat.push(`<b>${n.join(", ")}</b>: ${p}`));
+  const ucasUK = uk.filter(x => !x.platform);
+  if (ucasUK.length) plat.push(`<b>UCAS</b> (up to five choices): ${ucasUK.map(x => x.name + (x.extra ? ", " + x.extra : "")).join("; ")}`);
+  uk.filter(x => x.platform).forEach(x => plat.push(`<b>${x.name}</b>: ${x.platform}`));
+  R.push({ sys: both, h: "Where you apply", when: `Grade 12 · ${G - 1}`, list: plat });
 
-  // Early round
+  // Deadlines and early rounds
   if (us.length) {
-    const items = us.map(x => `<b>${x.name}</b>: ${EARLY_NAME[x.early]}, 1 Nov ${G - 1}; regular decision early Jan ${G}`);
-    let p = "Early Decision is binding: use it only for a clear first choice after running its net price calculator. Restrictive and single-choice early action are non-binding but limit other early applications.";
-    if (us.some(x => x.id === "mit")) p += " MIT's early action is non-binding and can sit alongside Early Decision elsewhere, but not alongside a restrictive plan.";
-    R.push({ sys: "us", h: "Early round strategy", when: `Decide by summer ${G - 1}`, list: items, p });
+    const items = us.map(x => `<b>${x.name}</b>: ${x.early.length ? x.early.map(([t, d]) => `${EARLY_NAME[t]}, ${d}`).join("; ") + "; " : "no early round; "}${x.early.length ? "regular decision" : "deadline"} ${x.rd}${x.rd === "early Jan" ? "" : ""}`);
+    let p = "Early Decision is binding: use it for one clear first choice, only after running its net price calculator. Early Decision II lets you commit in January if the first choice says no.";
+    if (fullRestrict.length) p += " Restrictive and single-choice early action are non-binding but limit early applications to other private colleges.";
+    if (us.some(x => x.id === "mit")) p += " MIT's early action can sit alongside Early Decision elsewhere, but not alongside a restrictive plan.";
+    R.push({ sys: "us", h: "Deadlines and early rounds", when: `Decide by summer ${G - 1}`, list: items, p });
+  }
+  if (uk.length) {
+    const items = uk.map(x => `<b>${x.name}</b>: ${x.oxbridge || med ? `15 Oct ${G - 1}` : ucasJan(G)}, 6 pm UK time`);
+    R.push({ sys: "uk", h: "UCAS deadlines", when: ox.length || med ? `15 Oct ${G - 1}` : ucasJan(G), list: items,
+      p: med ? "Medicine, dentistry and veterinary courses all close on 15 October and usually need the UCAT, sat in the summer before Grade 12." : "Oxford, Cambridge and medicine close on 15 October; other UK courses close in mid-January." });
   }
 
   // Testing
-  const t = [];
-  us.forEach(x => t.push(`<b>${x.name}</b>: ${G >= x.testFrom ? `SAT or ACT required for fall ${G} entry` : `test-optional for fall ${G} entry; submit a strong score anyway`}.${x.testNote ? " " + x.testNote : ""}`));
-  if (uk.some(x => x.id === "cambridge")) t.push("<b>Cambridge</b>: at least five AP exams at score 5 in subjects related to the course, plus a high SAT or ACT. All test sittings are disclosed.");
-  if (uk.some(x => x.id === "oxford")) t.push("<b>Oxford</b>: typically AP 5s in three or four subjects, often with a high SAT or ACT. Oxford does not superscore: the SAT total must come from one sitting.");
-  if (uk.length) t.push(`<b>Admissions test</b>: many courses need one (e.g. ESAT, TMUA). Register by late September ${G - 1}; sit it in mid-October.`);
-  if (t.length) R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Testing you need", when: `SAT/ACT by spring ${G - 1}`, list: t,
+  const t = us.map(x => `<b>${x.name}</b>: ${testText(x, G)}.${x.id === "yale" ? " " + x.note : ""}`);
+  uk.forEach(x => t.push(`<b>${x.name}</b>: ${x.req} ${x.tests}`));
+  if (t.length) R.push({ sys: both, h: "Testing and grades you need", when: `SAT/ACT by spring ${G - 1}`, list: t,
     p: s.grade <= 10 ? `Now (Grade ${s.grade}): keep maths on the calculus track and plan which APs fall in Grades 10–12, so the scores land in time.` : "" });
 
   // Writing
   const w = [];
-  if (us.length) w.push(`<b>US personal essay</b>${ca.length ? " (Common App)" : ""}: a story about you; plus supplements for ${us.filter(x => x.id !== "mit").map(x => x.name).join(", ") || "each college"}${us.some(x => x.id === "mit") ? "; MIT asks for short answers on its portal" : ""}.`);
-  if (uk.length) w.push(`<b>UCAS personal statement</b>: three questions about why you want to study ${s.subject || "your subject"} and how you have explored it. Little weight on unrelated activities.`);
-  if (S.us && S.uk) w.push("Write the UCAS statement first: it is due 15 October, two weeks before the US early deadline.");
-  if (w.length) R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Essays and statements", when: `Draft summer ${G - 1}`, list: w });
+  const essayUS = us.filter(x => !x.pub || x.id === "gatech" || x.id === "umich" || x.id === "uva");
+  const uc = us.filter(x => x.platform && x.platform.startsWith("UC Application"));
+  if (essayUS.length) w.push(`<b>US personal essay</b>: a story about you, plus supplements for ${essayUS.filter(x => x.id !== "mit").map(x => x.name).join(", ") || "each college"}${us.some(x => x.id === "mit") ? "; MIT asks for short answers on its portal" : ""}.`);
+  if (uc.length) w.push(`<b>${uc.map(x => x.name).join(" and ")}</b>: four Personal Insight Questions (350 words each) instead of the Common App essay, due 30 November.`);
+  if (uk.length) w.push(`<b>UCAS personal statement</b>: three questions about why you want to study ${s.subject || "your subject"} and how you have explored it. One statement goes to every UK choice, so pick courses in the same subject.`);
+  if (S.us && S.uk && (ox.length || med)) w.push("Write the UCAS statement first: it is due 15 October, two weeks before the US early deadlines.");
+  if (w.length) R.push({ sys: both, h: "Essays and statements", when: `Draft summer ${G - 1}`, list: w });
+
+  // College-specific notes
+  const notes = us.filter(x => x.note && x.id !== "yale").map(x => `<b>${x.name}</b>: ${x.note}`)
+    .concat(uk.filter(x => x.interview).map(x => `<b>${x.name}</b> interviews: ${x.interview}`));
+  if (notes.length) R.push({ sys: both, h: "Know before you apply", when: "Per university", list: notes });
 
   // What they value beyond class
   const v = [];
-  if (us.length) v.push("<b>Ivies and US colleges</b>: depth in 2–3 activities over years, leadership with measurable results, service that changes something, a clear spike, and something you started.");
-  if (uk.length) v.push(`<b>${uk.map(x => x.name).join(" / ")}</b>: super-curricular work in ${s.subject || "the subject"}: reading far beyond the syllabus, online university courses, Olympiads, essay prizes, research.`);
-  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "What to build beyond class", when: `Now · Grade ${s.grade}`, list: v });
-
-  // Interviews
-  const iv = [];
-  if (us.length) iv.push(`<b>US</b>: optional alumni interviews${us.some(x => x.id === "mit") ? "; MIT interviews with an Educational Counselor" : ""}, usually after you apply.`);
-  if (uk.length) iv.push(`<b>${uk.map(x => x.name).join(" / ")}</b>: academic interview in December ${G - 1} for shortlisted students. Practise solving unfamiliar problems out loud.`);
-  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Interviews", when: `Nov–Dec ${G - 1}`, list: iv });
+  if (us.length) v.push("<b>US universities</b>: depth in 2–3 activities over years, leadership with measurable results, service that changes something, a clear spike, and something you started.");
+  if (uk.length) v.push(`<b>UK universities</b>: super-curricular work in ${s.subject || "the subject"}: reading far beyond the syllabus, online university courses, Olympiads, essay prizes, research. Little weight on unrelated activities.`);
+  R.push({ sys: both, h: "What to build beyond class", when: `Now · Grade ${s.grade}`, list: v });
 
   // Cost
   const cst = [];
-  if (us.length) cst.push("<b>US</b>: many of the most selective universities offer generous need-based aid. Run each net price calculator early; file the FAFSA and CSS Profile in Grade 12.");
-  if (uk.length) cst.push("<b>UK</b>: US students pay international tuition plus a college fee and living costs. Scholarships are limited, so plan the budget before applying.");
-  R.push({ sys: S.us && S.uk ? "all" : S.us ? "us" : "uk", h: "Planning for cost", when: s.grade >= 11 ? `Now · ${G - 1}` : "Start the conversation now", list: cst });
+  if (us.length) cst.push("<b>US</b>: many of the most selective universities offer generous need-based aid. Run each net price calculator early; file the FAFSA and CSS Profile in Grade 12." + (us.some(x => x.pub) ? " Public universities charge out-of-state students more and offer less need-based aid to them." : ""));
+  if (uk.length) cst.push("<b>UK</b>: US students pay international tuition plus living costs. Scholarships are limited, so plan the budget before applying.");
+  R.push({ sys: both, h: "Planning for cost", when: s.grade >= 11 ? `Now · ${G - 1}` : "Start the conversation now", list: cst });
 
-  if (us.length) R.push({ sys: "us", h: "Balance the list", when: `By Jun ${G - 1}`, list: [`Every college here admits a small share of applicants. Add strong-fit universities where ${s.name ? s.name.split(" ")[0] : "your child"} would be happy and likely admitted.`] });
+  if (us.length) R.push({ sys: "us", h: "Balance the list", when: `By Jun ${G - 1}`, list: [`Every college here admits a small share of applicants. Add strong-fit universities where ${s.name.replace(/^Example:\s*/, "").split(" ")[0] || "your child"} would be happy and likely admitted.`] });
   return { R, warn };
 }
 
@@ -655,7 +744,7 @@ function renderPlan() {
 }
 
 function renderColleges() {
-  const s = cur(), groups = ["Ivy League", "Other US", "United Kingdom"];
+  const s = cur(), groups = GROUPS;
   const { R, warn } = recommendations(s);
   const el = document.getElementById("colleges");
   el.innerHTML = `
